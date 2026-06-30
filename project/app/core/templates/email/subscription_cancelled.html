@@ -1,0 +1,154 @@
+{% extends "base.html" %}
+
+{% block subject %}Your FreshLead subscription has been cancelled{% endblock %}
+{% block preview %}Your FreshLead subscription has been cancelled. Your access will continue until {{ expiry_date }}. We're sorry to see you go!{% endblock %}
+
+{% block content %}
+<table role="presentation" border="0" cellpadding="0" cellspacing="0" width="100%">
+  <tr>
+    <td>
+
+      <!-- Status badge -->
+      <table role="presentation" border="0" cellpadding="0" cellspacing="0" style="margin:0 0 20px 0;">
+        <tr>
+          <td style="background-color:#f3f4f6; border-radius:20px; padding:6px 14px;">
+            <span style="color:#4b5563; font-size:12px; font-weight:600; text-transform:uppercase; letter-spacing:0.5px;">Subscription Cancelled</span>
+          </td>
+        </tr>
+      </table>
+
+      <!-- Greeting -->
+      <h1 style="margin:0 0 16px 0; color:#0f172a; font-size:24px; font-weight:600;">
+        We're sorry to see you go
+      </h1>
+
+      <p style="margin:0 0 20px 0; color:#374151; font-size:15px; line-height:1.6;">
+        Your <strong>{{ plan_name }}</strong> subscription has been successfully cancelled as requested. No further charges will be made to your account.
+      </p>
+
+      <!-- What happens next -->
+      <table role="presentation" border="0" cellpadding="0" cellspacing="0" width="100%" style="margin:20px 0; background-color:#f8fafc; border-radius:8px; border:1px solid #e2e8f0;">
+        <tr>
+          <td style="padding:28px;">
+            <h2 style="margin:0 0 16px 0; color:#0f172a; font-size:16px; font-weight:600;">What happens next</h2>
+
+            <table role="presentation" border="0" cellpadding="0" cellspacing="0" width="100%">
+              <!-- Access expiry -->
+              <tr>
+                <td style="padding:10px 0; border-bottom:1px solid #e2e8f0;">
+                  <table role="presentation" border="0" cellpadding="0" cellspacing="0" width="100%">
+                    <tr>
+                      <td valign="top" style="width:28px; padding-right:12px;">
+                        <table role="presentation" border="0" cellpadding="0" cellspacing="0" style="width:24px; height:24px; background-color:#06b6d4; border-radius:50%;">
+                          <tr><td align="center" valign="middle" style="color:#ffffff; font-size:12px;">1</td></tr>
+                        </table>
+                      </td>
+                      <td>
+                        <p style="margin:0; color:#0f172a; font-size:14px; font-weight:600;">Continued Access</p>
+                        <p style="margin:4px 0 0 0; color:#64748b; font-size:13px; line-height:1.5;">
+                          You'll continue to have full access to all features until the end of your current billing period on <strong style="color:#0f172a;">{{ expiry_date }}</strong>.
+                        </p>
+                      </td>
+                    </tr>
+                  </table>
+                </td>
+              </tr>
+              <!-- Data -->
+              <tr>
+                <td style="padding:10px 0; border-bottom:1px solid #e2e8f0;">
+                  <table role="presentation" border="0" cellpadding="0" cellspacing="0" width="100%">
+                    <tr>
+                      <td valign="top" style="width:28px; padding-right:12px;">
+                        <table role="presentation" border="0" cellpadding="0" cellspacing="0" style="width:24px; height:24px; background-color:#06b6d4; border-radius:50%;">
+                          <tr><td align="center" valign="middle" style="color:#ffffff; font-size:12px;">2</td></tr>
+                        </table>
+                      </td>
+                      <td>
+                        <p style="margin:0; color:#0f172a; font-size:14px; font-weight:600;">Your Data</p>
+                        <p style="margin:4px 0 0 0; color:#64748b; font-size:13px; line-height:1.5;">
+                          Your account data and API keys will remain intact for 30 days after cancellation, giving you time to reactivate if you change your mind.
+                        </p>
+                      </td>
+                    </tr>
+                  </table>
+                </td>
+              </tr>
+              <!-- Reactivation -->
+              <tr>
+                <td style="padding:10px 0;">
+                  <table role="presentation" border="0" cellpadding="0" cellspacing="0" width="100%">
+                    <tr>
+                      <td valign="top" style="width:28px; padding-right:12px;">
+                        <table role="presentation" border="0" cellpadding="0" cellspacing="0" style="width:24px; height:24px; background-color:#06b6d4; border-radius:50%;">
+                          <tr><td align="center" valign="middle" style="color:#ffffff; font-size:12px;">3</td></tr>
+                        </table>
+                      </td>
+                      <td>
+                        <p style="margin:0; color:#0f172a; font-size:14px; font-weight:600;">Easy Reactivation</p>
+                        <p style="margin:4px 0 0 0; color:#64748b; font-size:13px; line-height:1.5;">
+                          You can reactivate your subscription at any time before <strong style="color:#0f172a;">{{ expiry_date }}</strong> and pick up right where you left off.
+                        </p>
+                      </td>
+                    </tr>
+                  </table>
+                </td>
+              </tr>
+            </table>
+
+          </td>
+        </tr>
+      </table>
+
+      <!-- Reactivate CTA -->
+      <table role="presentation" border="0" cellpadding="0" cellspacing="0" width="100%" style="margin:28px 0;">
+        <tr>
+          <td align="center">
+            <table role="presentation" border="0" cellpadding="0" cellspacing="0">
+              <tr>
+                <td align="center" style="border-radius:6px;" bgcolor="#06b6d4">
+                  <a href="{{ frontend_url }}/dashboard/billing?action=reactivate" target="_blank" style="display:inline-block; padding:14px 32px; font-size:15px; font-weight:600; color:#ffffff; text-decoration:none; border-radius:6px; background-color:#06b6d4;">
+                    Reactivate Subscription
+                  </a>
+                </td>
+              </tr>
+            </table>
+          </td>
+        </tr>
+      </table>
+
+      <!-- Exit survey -->
+      {% if exit_survey_url %}
+      <table role="presentation" border="0" cellpadding="0" cellspacing="0" width="100%" style="margin:16px 0; background-color:#f8fafc; border-radius:6px; border:1px solid #e2e8f0;">
+        <tr>
+          <td style="padding:18px;">
+            <p style="margin:0; color:#374151; font-size:13px; line-height:1.5;">
+              <strong>Help us improve:</strong> We'd love to hear why you're leaving. Your feedback helps us build a better product.
+            </p>
+            <p style="margin:10px 0 0 0;">
+              <a href="{{ exit_survey_url }}" style="color:#06b6d4; font-size:13px; font-weight:600; text-decoration:none;">Take 30-second exit survey &rarr;</a>
+            </p>
+          </td>
+        </tr>
+      </table>
+      {% endif %}
+
+      <!-- Thanks -->
+      <table role="presentation" border="0" cellpadding="0" cellspacing="0" width="100%" style="margin:20px 0; background-color:#f0fdfa; border-radius:6px; border-left:4px solid #06b6d4;">
+        <tr>
+          <td style="padding:14px 18px;">
+            <p style="margin:0; color:#115e59; font-size:13px; line-height:1.5;">
+              Thank you for being a FreshLead customer. If there's anything we can do to earn back your business, please don't hesitate to reach out at <a href="mailto:support@freshlead.dev" style="color:#06b6d4; text-decoration:none;">support@freshlead.dev</a>.
+            </p>
+          </td>
+        </tr>
+      </table>
+
+      <p style="margin:24px 0 0 0; color:#374151; font-size:14px; line-height:1.6;">
+        Best regards,<br />
+        <strong>The FreshLead Team</strong>
+      </p>
+
+    </td>
+  </tr>
+</table>
+{% endblock %}

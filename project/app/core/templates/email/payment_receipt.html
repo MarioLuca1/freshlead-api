@@ -1,0 +1,130 @@
+{% extends "base.html" %}
+
+{% block subject %}FreshLead Receipt — {{ plan_name }} Subscription{% endblock %}
+{% block preview %}Your FreshLead subscription payment was successful. Invoice #{{ invoice_id }} for ${{ amount }}.{% endblock %}
+
+{% block content %}
+<table role="presentation" border="0" cellpadding="0" cellspacing="0" width="100%">
+  <tr>
+    <td>
+
+      <!-- Receipt badge -->
+      <table role="presentation" border="0" cellpadding="0" cellspacing="0" style="margin:0 0 20px 0;">
+        <tr>
+          <td style="background-color:#f0fdfa; border-radius:20px; padding:6px 14px;">
+            <span style="color:#0d9488; font-size:12px; font-weight:600; text-transform:uppercase; letter-spacing:0.5px;">Payment Successful</span>
+          </td>
+        </tr>
+      </table>
+
+      <!-- Greeting -->
+      <h1 style="margin:0 0 16px 0; color:#0f172a; font-size:24px; font-weight:600;">
+        Thank you for your payment
+      </h1>
+
+      <p style="margin:0 0 24px 0; color:#374151; font-size:15px; line-height:1.6;">
+        Your subscription has been renewed successfully. Here's your receipt for the payment.
+      </p>
+
+      <!-- Receipt card -->
+      <table role="presentation" border="0" cellpadding="0" cellspacing="0" width="100%" style="background-color:#f8fafc; border-radius:8px; border:1px solid #e2e8f0; margin:20px 0;">
+        <tr>
+          <td style="padding:28px;">
+            <table role="presentation" border="0" cellpadding="0" cellspacing="0" width="100%">
+
+              <!-- Plan name -->
+              <tr>
+                <td style="padding-bottom:16px; border-bottom:1px solid #e2e8f0;">
+                  <table role="presentation" border="0" cellpadding="0" cellspacing="0" width="100%">
+                    <tr>
+                      <td>
+                        <p style="margin:0; color:#64748b; font-size:12px; text-transform:uppercase; letter-spacing:0.5px;">Plan</p>
+                        <p style="margin:4px 0 0 0; color:#0f172a; font-size:18px; font-weight:700;">{{ plan_name }}</p>
+                      </td>
+                      <td align="right" valign="top">
+                        <p style="margin:0; color:#64748b; font-size:12px; text-transform:uppercase; letter-spacing:0.5px;">Amount</p>
+                        <p style="margin:4px 0 0 0; color:#0f172a; font-size:18px; font-weight:700;">${{ amount }}</p>
+                      </td>
+                    </tr>
+                  </table>
+                </td>
+              </tr>
+
+              <!-- Details -->
+              <tr>
+                <td style="padding-top:16px;">
+                  <table role="presentation" border="0" cellpadding="0" cellspacing="0" width="100%">
+                    <!-- Invoice ID -->
+                    <tr>
+                      <td style="padding:6px 0; color:#64748b; font-size:13px; width:40%;">Invoice ID</td>
+                      <td style="padding:6px 0; color:#0f172a; font-size:13px; font-weight:600; text-align:right;">{{ invoice_id }}</td>
+                    </tr>
+                    <!-- Date -->
+                    <tr>
+                      <td style="padding:6px 0; color:#64748b; font-size:13px;">Date</td>
+                      <td style="padding:6px 0; color:#0f172a; font-size:13px; font-weight:600; text-align:right;">{{ date }}</td>
+                    </tr>
+                    <!-- Billing Period -->
+                    {% if billing_period %}
+                    <tr>
+                      <td style="padding:6px 0; color:#64748b; font-size:13px;">Billing Period</td>
+                      <td style="padding:6px 0; color:#0f172a; font-size:13px; font-weight:600; text-align:right;">{{ billing_period }}</td>
+                    </tr>
+                    {% endif %}
+                    <!-- Payment Method -->
+                    {% if payment_method_last4 %}
+                    <tr>
+                      <td style="padding:6px 0; color:#64748b; font-size:13px;">Payment Method</td>
+                      <td style="padding:6px 0; color:#0f172a; font-size:13px; font-weight:600; text-align:right;">
+                        Card &bull;&bull;&bull;&bull; {{ payment_method_last4 }}
+                      </td>
+                    </tr>
+                    {% endif %}
+                    <!-- Status -->
+                    <tr>
+                      <td style="padding:6px 0; color:#64748b; font-size:13px;">Status</td>
+                      <td style="padding:6px 0; text-align:right;">
+                        <span style="display:inline-block; background-color:#d1fae5; color:#065f46; font-size:11px; font-weight:600; padding:3px 10px; border-radius:10px; text-transform:uppercase;">Paid</span>
+                      </td>
+                    </tr>
+                  </table>
+                </td>
+              </tr>
+
+            </table>
+          </td>
+        </tr>
+      </table>
+
+      <!-- CTA: Billing dashboard -->
+      <table role="presentation" border="0" cellpadding="0" cellspacing="0" width="100%" style="margin:24px 0;">
+        <tr>
+          <td align="center">
+            <table role="presentation" border="0" cellpadding="0" cellspacing="0">
+              <tr>
+                <td align="center" style="border-radius:6px;" bgcolor="#06b6d4">
+                  <a href="{{ frontend_url }}/dashboard/billing" target="_blank" style="display:inline-block; padding:14px 32px; font-size:15px; font-weight:600; color:#ffffff; text-decoration:none; border-radius:6px; background-color:#06b6d4;">
+                    View Billing Dashboard
+                  </a>
+                </td>
+              </tr>
+            </table>
+          </td>
+        </tr>
+      </table>
+
+      <!-- Billing support note -->
+      <table role="presentation" border="0" cellpadding="0" cellspacing="0" width="100%" style="margin:16px 0; background-color:#f0fdfa; border-radius:6px; border-left:4px solid #06b6d4;">
+        <tr>
+          <td style="padding:14px 18px;">
+            <p style="margin:0; color:#115e59; font-size:13px; line-height:1.5;">
+              Have questions about this charge? Contact our billing team at <a href="mailto:billing@freshlead.dev" style="color:#06b6d4; text-decoration:none;">billing@freshlead.dev</a>
+            </p>
+          </td>
+        </tr>
+      </table>
+
+    </td>
+  </tr>
+</table>
+{% endblock %}

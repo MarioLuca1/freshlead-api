@@ -1,0 +1,153 @@
+{% extends "base.html" %}
+
+{% block subject %}You're at {{ usage_percent }}% of your FreshLead API limit{% endblock %}
+{% block preview %}Heads up: you've used {{ usage_percent }}% of your {{ plan_name }} plan API calls this billing period. Upgrade to keep your integrations running.{% endblock %}
+
+{% block content %}
+<table role="presentation" border="0" cellpadding="0" cellspacing="0" width="100%">
+  <tr>
+    <td>
+
+      <!-- Warning badge -->
+      {% if usage_percent|int >= 90 %}
+      <table role="presentation" border="0" cellpadding="0" cellspacing="0" style="margin:0 0 20px 0;">
+        <tr>
+          <td style="background-color:#fef2f2; border-radius:20px; padding:6px 14px;">
+            <span style="color:#dc2626; font-size:12px; font-weight:600; text-transform:uppercase; letter-spacing:0.5px;">Critical — Nearly at Limit</span>
+          </td>
+        </tr>
+      </table>
+      {% elif usage_percent|int >= 75 %}
+      <table role="presentation" border="0" cellpadding="0" cellspacing="0" style="margin:0 0 20px 0;">
+        <tr>
+          <td style="background-color:#fff7ed; border-radius:20px; padding:6px 14px;">
+            <span style="color:#ea580c; font-size:12px; font-weight:600; text-transform:uppercase; letter-spacing:0.5px;">Warning — Approaching Limit</span>
+          </td>
+        </tr>
+      </table>
+      {% else %}
+      <table role="presentation" border="0" cellpadding="0" cellspacing="0" style="margin:0 0 20px 0;">
+        <tr>
+          <td style="background-color:#fef3c7; border-radius:20px; padding:6px 14px;">
+            <span style="color:#d97706; font-size:12px; font-weight:600; text-transform:uppercase; letter-spacing:0.5px;">Heads Up</span>
+          </td>
+        </tr>
+      </table>
+      {% endif %}
+
+      <!-- Greeting -->
+      <h1 style="margin:0 0 16px 0; color:#0f172a; font-size:24px; font-weight:600;">
+        API Usage Update
+      </h1>
+
+      <p style="margin:0 0 24px 0; color:#374151; font-size:15px; line-height:1.6;">
+        You've used <strong>{{ usage_percent }}%</strong> of your monthly API calls on your <strong>{{ plan_name }}</strong> plan. Here's your current usage:
+      </p>
+
+      <!-- Usage visual -->
+      <table role="presentation" border="0" cellpadding="0" cellspacing="0" width="100%" style="margin:20px 0; background-color:#f8fafc; border-radius:8px; border:1px solid #e2e8f0;">
+        <tr>
+          <td style="padding:28px;">
+
+            <!-- Progress bar -->
+            <table role="presentation" border="0" cellpadding="0" cellspacing="0" width="100%">
+              <tr>
+                <td style="padding-bottom:12px;">
+                  <table role="presentation" border="0" cellpadding="0" cellspacing="0" width="100%">
+                    <tr>
+                      <td style="color:#0f172a; font-size:14px; font-weight:600;">{{ current_usage }} / {{ plan_limit }} calls</td>
+                      <td align="right" style="color:#0f172a; font-size:18px; font-weight:700;">{{ usage_percent }}%</td>
+                    </tr>
+                  </table>
+                </td>
+              </tr>
+              <!-- Progress bar track -->
+              <tr>
+                <td style="padding-bottom:16px;">
+                  <table role="presentation" border="0" cellpadding="0" cellspacing="0" width="100%" style="height:12px; background-color:#e2e8f0; border-radius:6px; overflow:hidden;">
+                    <tr>
+                      <td width="{{ usage_percent }}%" style="height:12px; background-color:
+                        {% if usage_percent|int >= 90 %}#dc2626
+                        {% elif usage_percent|int >= 75 %}#ea580c
+                        {% else %}#06b6d4
+                        {% endif %}; border-radius:6px; font-size:0; line-height:0;">
+                        &nbsp;
+                      </td>
+                      <td width="{{ 100 - usage_percent|int }}%" style="font-size:0; line-height:0;">&nbsp;</td>
+                    </tr>
+                  </table>
+                </td>
+              </tr>
+              <!-- Usage details -->
+              <tr>
+                <td>
+                  <table role="presentation" border="0" cellpadding="0" cellspacing="0" width="100%">
+                    <tr>
+                      <td style="color:#64748b; font-size:12px;">
+                        <span style="display:inline-block; width:8px; height:8px; background-color:#06b6d4; border-radius:2px; margin-right:4px;">&nbsp;</span> Used: {{ current_usage }}
+                      </td>
+                      <td align="center" style="color:#64748b; font-size:12px;">
+                        <span style="display:inline-block; width:8px; height:8px; background-color:#e2e8f0; border-radius:2px; margin-right:4px;">&nbsp;</span> Remaining: {{ remaining }}
+                      </td>
+                      <td align="right" style="color:#64748b; font-size:12px;">
+                        Plan: {{ plan_name }}
+                      </td>
+                    </tr>
+                  </table>
+                </td>
+              </tr>
+            </table>
+
+          </td>
+        </tr>
+      </table>
+
+      <!-- Warning message for high usage -->
+      {% if usage_percent|int >= 90 %}
+      <table role="presentation" border="0" cellpadding="0" cellspacing="0" width="100%" style="margin:20px 0; background-color:#fef2f2; border-radius:6px; border-left:4px solid #dc2626;">
+        <tr>
+          <td style="padding:14px 18px;">
+            <p style="margin:0; color:#991b1b; font-size:13px; line-height:1.5;">
+              <strong>Critical:</strong> You're about to hit your monthly limit. Once exceeded, API requests will be blocked until your next billing cycle or until you upgrade. Upgrade now to avoid service interruption.
+            </p>
+          </td>
+        </tr>
+      </table>
+      {% elif usage_percent|int >= 75 %}
+      <table role="presentation" border="0" cellpadding="0" cellspacing="0" width="100%" style="margin:20px 0; background-color:#fff7ed; border-radius:6px; border-left:4px solid #ea580c;">
+        <tr>
+          <td style="padding:14px 18px;">
+            <p style="margin:0; color:#9a3412; font-size:13px; line-height:1.5;">
+              <strong>Heads up:</strong> At your current rate, you may hit your limit before the next billing cycle. Consider upgrading to a higher plan for uninterrupted service.
+            </p>
+          </td>
+        </tr>
+      </table>
+      {% endif %}
+
+      <!-- CTA: Upgrade -->
+      <table role="presentation" border="0" cellpadding="0" cellspacing="0" width="100%" style="margin:28px 0;">
+        <tr>
+          <td align="center">
+            <table role="presentation" border="0" cellpadding="0" cellspacing="0">
+              <tr>
+                <td align="center" style="border-radius:6px;" bgcolor="#06b6d4">
+                  <a href="{{ frontend_url }}/dashboard/upgrade" target="_blank" style="display:inline-block; padding:14px 32px; font-size:15px; font-weight:600; color:#ffffff; text-decoration:none; border-radius:6px; background-color:#06b6d4;">
+                    Upgrade My Plan
+                  </a>
+                </td>
+              </tr>
+            </table>
+          </td>
+        </tr>
+      </table>
+
+      <!-- Secondary link: Usage dashboard -->
+      <p style="margin:16px 0 0 0; text-align:center; color:#64748b; font-size:13px;">
+        <a href="{{ frontend_url }}/dashboard/usage" style="color:#06b6d4; text-decoration:none;">View detailed usage breakdown &rarr;</a>
+      </p>
+
+    </td>
+  </tr>
+</table>
+{% endblock %}

@@ -1,0 +1,125 @@
+{% extends "base.html" %}
+
+{% block subject %}Welcome to FreshLead — Your API keys are ready{% endblock %}
+{% block preview %}Welcome to FreshLead! Start building with our powerful business registration data API. Your API keys are ready to go.{% endblock %}
+
+{% block content %}
+<table role="presentation" border="0" cellpadding="0" cellspacing="0" width="100%">
+  <tr>
+    <td>
+
+      <!-- Greeting -->
+      <h1 style="margin:0 0 20px 0; color:#0f172a; font-size:24px; font-weight:600;">
+        Welcome to FreshLead, {{ user_name }}!
+      </h1>
+
+      <!-- Welcome message -->
+      <p style="margin:0 0 20px 0; color:#374151; font-size:15px; line-height:1.6;">
+        Your account is now active and your API keys are ready. You're all set to start building with the most comprehensive business registration data API on the market.
+      </p>
+
+      <!-- Quick links -->
+      <table role="presentation" border="0" cellpadding="0" cellspacing="0" width="100%" style="margin:24px 0; background-color:#f8fafc; border-radius:8px; border:1px solid #e2e8f0;">
+        <tr>
+          <td style="padding:24px;">
+            <h2 style="margin:0 0 16px 0; color:#0f172a; font-size:16px; font-weight:600;">Quick Start</h2>
+            <table role="presentation" border="0" cellpadding="0" cellspacing="0" width="100%">
+              <!-- Row 1 -->
+              <tr>
+                <!-- API Docs -->
+                <td class="mobile-stack" width="50%" style="padding:0 8px 12px 0; vertical-align:top;">
+                  <table role="presentation" border="0" cellpadding="0" cellspacing="0" width="100%">
+                    <tr>
+                      <td style="background-color:#ffffff; border-radius:6px; padding:16px; border:1px solid #e2e8f0;">
+                        <p style="margin:0 0 6px 0; font-size:13px; color:#06b6d4; font-weight:600;">API Documentation</p>
+                        <p style="margin:0 0 10px 0; font-size:12px; color:#64748b;">Explore endpoints, parameters, and code examples.</p>
+                        <a href="https://docs.freshlead.dev" style="color:#06b6d4; font-size:12px; font-weight:600; text-decoration:none;">View Docs &rarr;</a>
+                      </td>
+                    </tr>
+                  </table>
+                </td>
+                <!-- Dashboard -->
+                <td class="mobile-stack" width="50%" style="padding:0 0 12px 8px; vertical-align:top;">
+                  <table role="presentation" border="0" cellpadding="0" cellspacing="0" width="100%">
+                    <tr>
+                      <td style="background-color:#ffffff; border-radius:6px; padding:16px; border:1px solid #e2e8f0;">
+                        <p style="margin:0 0 6px 0; font-size:13px; color:#06b6d4; font-weight:600;">Dashboard</p>
+                        <p style="margin:0 0 10px 0; font-size:12px; color:#64748b;">Manage API keys, track usage, and view billing.</p>
+                        <a href="{{ frontend_url }}/dashboard" style="color:#06b6d4; font-size:12px; font-weight:600; text-decoration:none;">Open Dashboard &rarr;</a>
+                      </td>
+                    </tr>
+                  </table>
+                </td>
+              </tr>
+              <!-- Row 2 -->
+              <tr>
+                <!-- Getting Started -->
+                <td class="mobile-stack" width="50%" style="padding:0 8px 0 0; vertical-align:top;">
+                  <table role="presentation" border="0" cellpadding="0" cellspacing="0" width="100%">
+                    <tr>
+                      <td style="background-color:#ffffff; border-radius:6px; padding:16px; border:1px solid #e2e8f0;">
+                        <p style="margin:0 0 6px 0; font-size:13px; color:#06b6d4; font-weight:600;">Getting Started Guide</p>
+                        <p style="margin:0 0 10px 0; font-size:12px; color:#64748b;">Step-by-step tutorial for your first API call.</p>
+                        <a href="https://docs.freshlead.dev/getting-started" style="color:#06b6d4; font-size:12px; font-weight:600; text-decoration:none;">Read Guide &rarr;</a>
+                      </td>
+                    </tr>
+                  </table>
+                </td>
+                <!-- Support -->
+                <td class="mobile-stack" width="50%" style="padding:0 0 0 8px; vertical-align:top;">
+                  <table role="presentation" border="0" cellpadding="0" cellspacing="0" width="100%">
+                    <tr>
+                      <td style="background-color:#ffffff; border-radius:6px; padding:16px; border:1px solid #e2e8f0;">
+                        <p style="margin:0 0 6px 0; font-size:13px; color:#06b6d4; font-weight:600;">Developer Support</p>
+                        <p style="margin:0 0 10px 0; font-size:12px; color:#64748b;">We're here to help you integrate.</p>
+                        <a href="mailto:support@freshlead.dev" style="color:#06b6d4; font-size:12px; font-weight:600; text-decoration:none;">Contact Us &rarr;</a>
+                      </td>
+                    </tr>
+                  </table>
+                </td>
+              </tr>
+            </table>
+          </td>
+        </tr>
+      </table>
+
+      <!-- Plan info -->
+      {% if plan_name %}
+      <table role="presentation" border="0" cellpadding="0" cellspacing="0" width="100%" style="margin:20px 0; background-color:#f0fdfa; border-radius:6px; border-left:4px solid #06b6d4;">
+        <tr>
+          <td style="padding:14px 18px;">
+            <p style="margin:0; color:#0f172a; font-size:14px; line-height:1.5;">
+              <strong>Your plan:</strong> <span style="color:#06b6d4; font-weight:600;">{{ plan_name }}</span>
+            </p>
+          </td>
+        </tr>
+      </table>
+      {% endif %}
+
+      <!-- CTA -->
+      <table role="presentation" border="0" cellpadding="0" cellspacing="0" width="100%" style="margin:28px 0;">
+        <tr>
+          <td align="center">
+            <table role="presentation" border="0" cellpadding="0" cellspacing="0">
+              <tr>
+                <td align="center" style="border-radius:6px;" bgcolor="#06b6d4">
+                  <a href="{{ frontend_url }}/dashboard/api-keys" target="_blank" style="display:inline-block; padding:14px 32px; font-size:15px; font-weight:600; color:#ffffff; text-decoration:none; border-radius:6px; background-color:#06b6d4;">
+                    Get My API Keys
+                  </a>
+                </td>
+              </tr>
+            </table>
+          </td>
+        </tr>
+      </table>
+
+      <!-- Sign-off -->
+      <p style="margin:20px 0 0 0; color:#374151; font-size:14px; line-height:1.6;">
+        We're excited to see what you build!<br />
+        <strong>The FreshLead Team</strong>
+      </p>
+
+    </td>
+  </tr>
+</table>
+{% endblock %}

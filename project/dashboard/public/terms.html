@@ -1,0 +1,1083 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="FreshLead API Terms of Service - Read the terms governing your use of our business data API.">
+  <meta name="robots" content="index, follow">
+  <title>Terms of Service | FreshLead API</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E%F0%9F%93%9D%3C/text%3E%3C/svg%3E">
+  <style>
+    :root {
+      --bg-primary: #0F172A;
+      --bg-secondary: #1E293B;
+      --bg-tertiary: #334155;
+      --text-primary: #F8FAFC;
+      --text-secondary: #CBD5E1;
+      --text-muted: #94A3B8;
+      --accent: #38BDF8;
+      --accent-hover: #7DD3FC;
+      --border: #334155;
+      --success: #34D399;
+      --warning: #FBBF24;
+      --danger: #F87171;
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+      background-color: var(--bg-primary);
+      color: var(--text-primary);
+      line-height: 1.7;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    a {
+      color: var(--accent);
+      text-decoration: none;
+      transition: color 0.2s ease;
+    }
+
+    a:hover {
+      color: var(--accent-hover);
+      text-decoration: underline;
+    }
+
+    /* Header */
+    .header {
+      background: linear-gradient(135deg, var(--bg-primary) 0%, var(--bg-secondary) 100%);
+      border-bottom: 1px solid var(--border);
+      padding: 1.5rem 2rem;
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      backdrop-filter: blur(10px);
+    }
+
+    .header-content {
+      max-width: 1100px;
+      margin: 0 auto;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 1rem;
+    }
+
+    .logo {
+      font-size: 1.5rem;
+      font-weight: 700;
+      color: var(--text-primary);
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
+    .logo span {
+      color: var(--accent);
+    }
+
+    .back-link {
+      font-size: 0.95rem;
+      padding: 0.5rem 1.25rem;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      color: var(--text-secondary);
+      transition: all 0.2s ease;
+    }
+
+    .back-link:hover {
+      background: var(--bg-secondary);
+      color: var(--accent);
+      text-decoration: none;
+    }
+
+    /* Hero */
+    .hero {
+      text-align: center;
+      padding: 4rem 2rem 3rem;
+      background: linear-gradient(180deg, var(--bg-secondary) 0%, var(--bg-primary) 100%);
+    }
+
+    .hero h1 {
+      font-size: clamp(2rem, 5vw, 3rem);
+      font-weight: 800;
+      margin-bottom: 0.75rem;
+      letter-spacing: -0.02em;
+    }
+
+    .hero h1 span {
+      color: var(--accent);
+    }
+
+    .hero .subtitle {
+      color: var(--text-muted);
+      font-size: 1.1rem;
+      max-width: 600px;
+      margin: 0 auto 1.5rem;
+    }
+
+    .effective-date {
+      display: inline-block;
+      background: var(--bg-tertiary);
+      color: var(--text-muted);
+      padding: 0.35rem 1rem;
+      border-radius: 20px;
+      font-size: 0.85rem;
+      border: 1px solid var(--border);
+    }
+
+    /* Main Content */
+    .container {
+      max-width: 800px;
+      margin: 0 auto;
+      padding: 0 2rem 4rem;
+    }
+
+    .section {
+      margin-bottom: 3rem;
+      scroll-margin-top: 100px;
+    }
+
+    .section h2 {
+      font-size: 1.5rem;
+      font-weight: 700;
+      margin-bottom: 1.25rem;
+      padding-bottom: 0.75rem;
+      border-bottom: 2px solid var(--accent);
+      display: inline-block;
+      color: var(--text-primary);
+    }
+
+    .section h3 {
+      font-size: 1.15rem;
+      font-weight: 600;
+      margin: 1.5rem 0 0.75rem;
+      color: var(--accent);
+    }
+
+    .section h4 {
+      font-size: 1rem;
+      font-weight: 600;
+      margin: 1.25rem 0 0.5rem;
+      color: var(--text-primary);
+    }
+
+    .section p {
+      margin-bottom: 1rem;
+      color: var(--text-secondary);
+    }
+
+    .section ul {
+      margin: 0.75rem 0 1rem 1.5rem;
+      color: var(--text-secondary);
+    }
+
+    .section ul li {
+      margin-bottom: 0.5rem;
+    }
+
+    .section ol {
+      margin: 0.75rem 0 1rem 1.5rem;
+      color: var(--text-secondary);
+    }
+
+    .section ol li {
+      margin-bottom: 0.5rem;
+    }
+
+    .section strong {
+      color: var(--text-primary);
+      font-weight: 600;
+    }
+
+    /* Info Cards */
+    .info-card {
+      background: var(--bg-secondary);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 1.5rem;
+      margin: 1.25rem 0;
+    }
+
+    .info-card h4 {
+      font-size: 1rem;
+      font-weight: 600;
+      color: var(--accent);
+      margin-bottom: 0.75rem;
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      margin-top: 0;
+    }
+
+    .info-card p,
+    .info-card ul {
+      color: var(--text-secondary);
+      font-size: 0.95rem;
+      margin: 0;
+    }
+
+    .info-card ul {
+      margin-left: 1.25rem;
+    }
+
+    .info-card ul li {
+      margin-bottom: 0.35rem;
+    }
+
+    /* Tables */
+    .data-table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 1.25rem 0;
+      font-size: 0.95rem;
+    }
+
+    .data-table thead {
+      background: var(--bg-tertiary);
+    }
+
+    .data-table th {
+      text-align: left;
+      padding: 0.85rem 1rem;
+      font-weight: 600;
+      color: var(--text-primary);
+      border-bottom: 2px solid var(--border);
+    }
+
+    .data-table td {
+      padding: 0.85rem 1rem;
+      border-bottom: 1px solid var(--border);
+      color: var(--text-secondary);
+      vertical-align: top;
+    }
+
+    .data-table tbody tr:hover {
+      background: var(--bg-secondary);
+    }
+
+    /* Highlight Box */
+    .highlight-box {
+      background: linear-gradient(135deg, rgba(56, 189, 248, 0.1) 0%, rgba(56, 189, 248, 0.05) 100%);
+      border: 1px solid rgba(56, 189, 248, 0.25);
+      border-radius: 12px;
+      padding: 1.5rem;
+      margin: 1.25rem 0;
+    }
+
+    .highlight-box p {
+      margin: 0;
+      color: var(--text-secondary);
+    }
+
+    .highlight-box strong {
+      color: var(--accent);
+    }
+
+    .warning-box {
+      background: linear-gradient(135deg, rgba(251, 191, 36, 0.1) 0%, rgba(251, 191, 36, 0.05) 100%);
+      border: 1px solid rgba(251, 191, 36, 0.3);
+      border-radius: 12px;
+      padding: 1.5rem;
+      margin: 1.25rem 0;
+    }
+
+    .warning-box p {
+      margin: 0;
+      color: var(--text-secondary);
+    }
+
+    .warning-box strong {
+      color: var(--warning);
+    }
+
+    .danger-box {
+      background: linear-gradient(135deg, rgba(248, 113, 113, 0.1) 0%, rgba(248, 113, 113, 0.05) 100%);
+      border: 1px solid rgba(248, 113, 113, 0.25);
+      border-radius: 12px;
+      padding: 1.5rem;
+      margin: 1.25rem 0;
+    }
+
+    .danger-box p {
+      margin: 0;
+      color: var(--text-secondary);
+    }
+
+    .danger-box strong {
+      color: var(--danger);
+    }
+
+    /* Plan Cards */
+    .plans-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+      gap: 1rem;
+      margin: 1.25rem 0;
+    }
+
+    .plan-card {
+      background: var(--bg-secondary);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 1.25rem;
+      text-align: center;
+    }
+
+    .plan-card .plan-name {
+      font-weight: 700;
+      font-size: 1rem;
+      color: var(--text-primary);
+      margin-bottom: 0.25rem;
+    }
+
+    .plan-card .plan-price {
+      font-size: 1.35rem;
+      font-weight: 800;
+      color: var(--accent);
+      margin-bottom: 0.5rem;
+    }
+
+    .plan-card .plan-requests {
+      font-size: 0.85rem;
+      color: var(--text-muted);
+    }
+
+    .plan-card.featured {
+      border-color: var(--accent);
+      position: relative;
+    }
+
+    .plan-card.featured::after {
+      content: "Popular";
+      position: absolute;
+      top: -10px;
+      right: 10px;
+      background: var(--accent);
+      color: var(--bg-primary);
+      font-size: 0.7rem;
+      font-weight: 700;
+      padding: 0.15rem 0.6rem;
+      border-radius: 10px;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+    }
+
+    /* Contact Section */
+    .contact-section {
+      background: var(--bg-secondary);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 2.5rem;
+      text-align: center;
+      margin-top: 3rem;
+    }
+
+    .contact-section h2 {
+      border: none;
+      display: block;
+      margin-bottom: 1rem;
+    }
+
+    .contact-section p {
+      color: var(--text-muted);
+      margin-bottom: 1.5rem;
+    }
+
+    .contact-email {
+      display: inline-block;
+      background: var(--accent);
+      color: var(--bg-primary);
+      padding: 0.75rem 2rem;
+      border-radius: 8px;
+      font-weight: 600;
+      font-size: 1.05rem;
+      transition: all 0.2s ease;
+    }
+
+    .contact-email:hover {
+      background: var(--accent-hover);
+      text-decoration: none;
+      color: var(--bg-primary);
+    }
+
+    .contact-address {
+      margin-top: 1.5rem;
+      font-size: 0.9rem;
+      color: var(--text-muted);
+      line-height: 1.6;
+    }
+
+    /* Footer */
+    .footer {
+      border-top: 1px solid var(--border);
+      padding: 2rem;
+      text-align: center;
+      color: var(--text-muted);
+      font-size: 0.9rem;
+    }
+
+    .footer a {
+      color: var(--text-muted);
+      text-decoration: underline;
+    }
+
+    /* Back to top */
+    .back-to-top {
+      position: fixed;
+      bottom: 2rem;
+      right: 2rem;
+      background: var(--bg-tertiary);
+      color: var(--text-primary);
+      width: 44px;
+      height: 44px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border: 1px solid var(--border);
+      cursor: pointer;
+      opacity: 0;
+      visibility: hidden;
+      transition: all 0.3s ease;
+      z-index: 99;
+      font-size: 1.25rem;
+    }
+
+    .back-to-top.visible {
+      opacity: 1;
+      visibility: visible;
+    }
+
+    .back-to-top:hover {
+      background: var(--accent);
+      color: var(--bg-primary);
+    }
+
+    /* Responsive */
+    @media (max-width: 640px) {
+      .header-content {
+        flex-direction: column;
+        align-items: flex-start;
+      }
+
+      .hero {
+        padding: 2.5rem 1.5rem 2rem;
+      }
+
+      .container {
+        padding: 0 1.25rem 3rem;
+      }
+
+      .contact-section {
+        padding: 1.75rem 1.25rem;
+      }
+
+      .plans-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+
+      .data-table {
+        font-size: 0.85rem;
+      }
+
+      .data-table th,
+      .data-table td {
+        padding: 0.65rem 0.75rem;
+      }
+    }
+
+    /* Print styles */
+    @media print {
+      body {
+        background: white;
+        color: black;
+      }
+
+      .header,
+      .hero {
+        background: white;
+        border-bottom: 1px solid #ccc;
+      }
+
+      .section h2 {
+        color: black;
+        border-bottom-color: #333;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Header -->
+  <header class="header">
+    <div class="header-content">
+      <a href="/" class="logo">
+        <svg width="28" height="28" viewBox="0 0 28 28" fill="none" style="vertical-align: middle; margin-right: 0.25rem;">
+          <rect width="28" height="28" rx="6" fill="#38BDF8"/>
+          <path d="M8 14h4v8H8zM12 10h4v12h-4zM16 6h4v16h-4z" fill="#0F172A"/>
+        </svg>
+        Fresh<span>Lead</span>
+      </a>
+      <a href="/" class="back-link">&#8592; Back to Home</a>
+    </div>
+  </header>
+
+  <!-- Hero -->
+  <section class="hero">
+    <h1>Terms of <span>Service</span></h1>
+    <p class="subtitle">The rules of the road for using FreshLead's business data API. Please read carefully.</p>
+    <span class="effective-date">Effective Date: June 2025</span>
+  </section>
+
+  <!-- Main Content -->
+  <main class="container">
+
+    <!-- Section 1: Agreement to Terms -->
+    <section class="section" id="agreement-to-terms">
+      <h2>1. Agreement to Terms</h2>
+      <p>These Terms of Service ("Terms," "Agreement") constitute a legally binding agreement between you ("Customer," "you," or "your") and FreshLead ("Company," "we," "us," or "our") governing your access to and use of the FreshLead API, website, and related services (collectively, the "Service").</p>
+
+      <div class="warning-box">
+        <p><strong>Important:</strong> By creating an account, accessing, or using the Service, you acknowledge that you have read, understood, and agree to be bound by these Terms. If you do not agree to these Terms, you must not access or use the Service.</p>
+      </div>
+
+      <p>If you are using the Service on behalf of a company, organization, or other legal entity ("Organization"), you represent and warrant that you have the authority to bind that Organization to these Terms, and "you" refers to that Organization. In that case, the individual creating the account is personally responsible for ensuring they have such authority.</p>
+
+      <h3>1.1 Eligibility</h3>
+      <p>To use the Service, you must:</p>
+      <ul>
+        <li>Be at least 18 years of age or the age of legal majority in your jurisdiction</li>
+        <li>Have the legal capacity to enter into a binding contract</li>
+        <li>Not be prohibited from using the Service under applicable laws</li>
+        <li>Not have been previously suspended or removed from the Service for violations of these Terms</li>
+      </ul>
+
+      <h3>1.2 Changes to Terms</h3>
+      <p>We reserve the right to modify these Terms at any time. Material changes will be notified via email and/or a prominent notice on our website at least 30 days before becoming effective. Your continued use of the Service after the effective date constitutes acceptance of the revised Terms.</p>
+    </section>
+
+    <!-- Section 2: Description of Service -->
+    <section class="section" id="description-of-service">
+      <h2>2. Description of Service</h2>
+      <p>FreshLead is a B2B data-as-a-service platform that provides programmatic access to business registration data through a RESTful API. Our Service aggregates and standardizes publicly available business entity information from government sources and delivers it in a structured, machine-readable format.</p>
+
+      <h3>2.1 What We Provide</h3>
+      <div class="info-card">
+        <h4>&#128202; API Service</h4>
+        <ul>
+          <li>RESTful API endpoints for querying business registration data</li>
+          <li>Standardized JSON responses with consistent data schemas</li>
+          <li>API documentation, code examples, and SDK references</li>
+          <li>Developer dashboard for managing API keys and monitoring usage</li>
+          <li>Customer support via email during business hours</li>
+        </ul>
+      </div>
+
+      <h3>2.2 Data Coverage</h3>
+      <p>Our data includes business entity information such as legal names, entity types, registration dates, business addresses, filing statuses, and related public record data sourced from Secretary of State offices and other public registries across the United States. Data coverage, freshness, and completeness vary by jurisdiction and are subject to change without notice.</p>
+
+      <h3>2.3 Service Availability</h3>
+      <p>We aim to provide high availability and reliability, but we do not guarantee uninterrupted access. The Service may be temporarily unavailable for maintenance, updates, or circumstances beyond our control. We target 99.9% monthly uptime but make no service level guarantee unless explicitly agreed in a separate Enterprise agreement.</p>
+
+      <h3>2.4 Modifications</h3>
+      <p>We reserve the right to modify, suspend, or discontinue any aspect of the Service at any time, including adding or removing data fields, changing API endpoints, or updating data schemas. We will provide reasonable notice of breaking changes via our developer changelog and email notifications.</p>
+    </section>
+
+    <!-- Section 3: Account Registration and Security -->
+    <section class="section" id="account-registration">
+      <h2>3. Account Registration and Security</h2>
+
+      <h3>3.1 Account Creation</h3>
+      <p>To access the Service, you must create an account by providing:</p>
+      <ul>
+        <li>A valid email address</li>
+        <li>Your full name</li>
+        <li>Your company or organization name</li>
+        <li>A secure password</li>
+      </ul>
+      <p>You agree to provide accurate, current, and complete information and to keep this information updated. Providing false or misleading information may result in immediate account termination.</p>
+
+      <h3>3.2 API Keys</h3>
+      <p>Upon account creation, you will be issued API key credentials. These keys are used to authenticate your API requests and track usage against your plan limits. You are solely responsible for:</p>
+      <ul>
+        <li>Keeping your API keys confidential and secure</li>
+        <li>All activity that occurs using your API keys, whether authorized by you or not</li>
+        <li>Immediately notifying us of any unauthorized use or security breach at <a href="mailto:legal@[DOMAIN].com">legal@[DOMAIN].com</a></li>
+      </ul>
+
+      <div class="danger-box">
+        <p><strong>Security Notice:</strong> You must not share your API keys publicly (e.g., in client-side code, public repositories, or documentation). Exposed keys may be automatically revoked for security reasons.</p>
+      </div>
+
+      <h3>3.3 Account Security</h3>
+      <p>You are responsible for maintaining the security of your account credentials. We strongly recommend enabling two-factor authentication (2FA) where available. FreshLead is not liable for any loss or damage arising from your failure to secure your account.</p>
+
+      <h3>3.4 Account Restrictions</h3>
+      <p>Each account is for use by a single Organization. You may create multiple API keys for different applications or environments, but sharing a single subscription across multiple unaffiliated organizations is prohibited without an Enterprise agreement.</p>
+    </section>
+
+    <!-- Section 4: Subscription Plans and Billing -->
+    <section class="section" id="subscription-plans">
+      <h2>4. Subscription Plans and Billing</h2>
+
+      <h3>4.1 Subscription Plans</h3>
+      <p>FreshLead offers the following subscription tiers. Each plan includes a specific allocation of API requests per billing cycle:</p>
+
+      <div class="plans-grid">
+        <div class="plan-card">
+          <div class="plan-name">Free</div>
+          <div class="plan-price">$0/mo</div>
+          <div class="plan-requests">100 requests/mo</div>
+        </div>
+        <div class="plan-card featured">
+          <div class="plan-name">Starter</div>
+          <div class="plan-price">$49/mo</div>
+          <div class="plan-requests">5,000 requests/mo</div>
+        </div>
+        <div class="plan-card featured">
+          <div class="plan-name">Professional</div>
+          <div class="plan-price">$149/mo</div>
+          <div class="plan-requests">25,000 requests/mo</div>
+        </div>
+        <div class="plan-card">
+          <div class="plan-name">Enterprise</div>
+          <div class="plan-price">$499/mo</div>
+          <div class="plan-requests">100,000 requests/mo</div>
+        </div>
+      </div>
+
+      <p>Unused requests do not roll over to the next billing cycle. API request counts include all successful responses (HTTP 200) and rate-limited responses (HTTP 429). Failed requests due to server errors (HTTP 5xx) do not count against your quota.</p>
+
+      <h3>4.2 Payment Processing</h3>
+      <p>All payments are processed securely through <strong>Stripe, Inc.</strong> By subscribing to a paid plan, you authorize FreshLead to charge your selected payment method through Stripe for all applicable fees. You must provide current, complete, and accurate billing information.</p>
+
+      <h3>4.3 Auto-Renewal</h3>
+      <p>All paid subscriptions automatically renew at the end of each billing period (monthly) unless cancelled. You authorize us to charge the applicable subscription fee to your payment method on file at the beginning of each billing cycle.</p>
+
+      <h3>4.4 Cancellation</h3>
+      <p>You may cancel your subscription at any time through your account dashboard or by contacting us at <a href="mailto:legal@[DOMAIN].com">legal@[DOMAIN].com</a>. Upon cancellation:</p>
+      <ul>
+        <li>Your subscription will remain active until the end of the current billing period</li>
+        <li>No partial or prorated refunds are provided for mid-cycle cancellations unless required by law</li>
+        <li>After cancellation, your account will revert to the Free tier with its associated limits</li>
+        <li>Your API keys will continue to function at the Free tier rate limits</li>
+      </ul>
+
+      <h3>4.5 Refunds</h3>
+      <p>All fees are non-refundable except as required by applicable law or at our sole discretion in exceptional circumstances. If you believe you are entitled to a refund, please contact us within 14 days of the charge date with a detailed explanation.</p>
+
+      <h3>4.6 Price Changes</h3>
+      <p>We may change subscription fees at any time. Any price changes will take effect at the start of the next billing period after we provide notice. If you do not agree to a price change, you may cancel your subscription before the change takes effect.</p>
+
+      <h3>4.7 Taxes</h3>
+      <p>All fees are exclusive of applicable taxes, duties, or other governmental charges. You are responsible for all applicable taxes related to your subscription, except for taxes based on FreshLead's net income.</p>
+
+      <h3>4.8 Failed Payments</h3>
+      <p>If a payment fails, we will notify you and attempt to process the payment again. If payment continues to fail, we may suspend your account and downgrade you to the Free tier until payment is successfully processed.</p>
+    </section>
+
+    <!-- Section 5: API Usage and Rate Limits -->
+    <section class="section" id="api-usage">
+      <h2>5. API Usage and Rate Limits</h2>
+
+      <h3>5.1 Rate Limiting</h3>
+      <p>To ensure fair access and system stability, API requests are subject to rate limits based on your subscription tier. Rate limits are enforced on a per-API-key basis and reset at the interval specified for your plan.</p>
+
+      <table class="data-table">
+        <thead>
+          <tr>
+            <th>Plan</th>
+            <th>Monthly Requests</th>
+            <th>Requests Per Minute</th>
+            <th>Requests Per Second</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>Free</td>
+            <td>100</td>
+            <td>10</td>
+            <td>1</td>
+          </tr>
+          <tr>
+            <td>Starter ($49/mo)</td>
+            <td>5,000</td>
+            <td>100</td>
+            <td>5</td>
+          </tr>
+          <tr>
+            <td>Professional ($149/mo)</td>
+            <td>25,000</td>
+            <td>500</td>
+            <td>10</td>
+          </tr>
+          <tr>
+            <td>Enterprise ($499/mo)</td>
+            <td>100,000</td>
+            <td>2,000</td>
+            <td>50</td>
+          </tr>
+        </tbody>
+      </table>
+
+      <h3>5.2 Fair Use Policy</h3>
+      <p>In addition to the rate limits above, all usage is subject to our Fair Use Policy. We reserve the right to throttle or suspend access if we determine, in our sole discretion, that your usage patterns:</p>
+      <ul>
+        <li>Are disproportionately high relative to your subscription tier</li>
+        <li>Negatively impact the performance or stability of the Service for other customers</li>
+        <li>Appear to be attempting to circumvent rate limits or quota restrictions</li>
+        <li>Consist primarily of repeated identical queries with no legitimate business purpose</li>
+      </ul>
+
+      <h3>5.3 Overage Policy</h3>
+      <p>If you exceed your monthly request quota, subsequent API requests will receive a <code>429 Too Many Requests</code> response until your quota resets or you upgrade your plan. We do not currently offer automatic overage billing, but this may be introduced with advance notice.</p>
+
+      <h3>5.4 Usage Monitoring</h3>
+      <p>You can monitor your current usage and remaining quota in real-time through your developer dashboard. We also include rate limit headers in all API responses:</p>
+      <ul>
+        <li><code>X-RateLimit-Limit</code>: Your request quota for the current period</li>
+        <li><code>X-RateLimit-Remaining</code>: Remaining requests in the current period</li>
+        <li><code>X-RateLimit-Reset</code>: Unix timestamp when your quota resets</li>
+      </ul>
+    </section>
+
+    <!-- Section 6: Acceptable Use Policy -->
+    <section class="section" id="acceptable-use">
+      <h2>6. Acceptable Use Policy</h2>
+      <p>You agree to use the Service only for lawful purposes and in accordance with these Terms. You must not use the Service:</p>
+
+      <h3>6.1 Prohibited Activities</h3>
+      <div class="danger-box">
+        <p><strong>The following activities are strictly prohibited:</strong></p>
+      </div>
+
+      <div class="info-card">
+        <h4>&#9940; Scraping and Unauthorized Access</h4>
+        <ul>
+          <li>Scraping, crawling, spidering, or otherwise systematically extracting data from our API or website</li>
+          <li>Attempting to bypass rate limits, authentication, or any access controls</li>
+          <li>Using bots, scripts, or automated tools in a manner that violates these Terms</li>
+          <li>Reverse engineering, decompiling, or disassembling any part of the Service</li>
+          <li>Attempting to probe, scan, or test the vulnerability of our systems</li>
+        </ul>
+      </div>
+
+      <div class="info-card">
+        <h4>&#9940; Data Resale and Redistribution</h4>
+        <ul>
+          <li>Selling, sublicensing, redistributing, or transferring raw data obtained through the API to third parties</li>
+          <li>Creating a competing product or service using our data without written authorization</li>
+          <li>Sharing API keys or account access with unauthorized users</li>
+          <li>Building a database that substantially replicates our Service for commercial purposes</li>
+        </ul>
+      </div>
+
+      <div class="info-card">
+        <h4>&#9940; Illegal and Harmful Use</h4>
+        <ul>
+          <li>Any purpose that violates applicable local, state, national, or international law</li>
+          <li>Fraud, identity theft, impersonation, or other deceptive practices</li>
+          <li>Harassment, stalking, or intimidation of any individual or organization</li>
+          <li>Facilitating discrimination based on protected characteristics</li>
+          <li>Any activity that could damage, disable, overburden, or impair the Service</li>
+        </ul>
+      </div>
+
+      <div class="info-card">
+        <h4>&#9940; Specific Data Use Restrictions</h4>
+        <ul>
+          <li>Using business data to send unsolicited commercial communications (spam) in violation of CAN-SPAM, CASL, or similar laws</li>
+          <li>Using data for credit scoring, lending decisions, or insurance underwriting without appropriate legal basis</li>
+          <li>Combining our data with other data to identify or contact individuals for non-business purposes</li>
+          <li>Using data in any manner that violates the privacy rights of any individual</li>
+        </ul>
+      </div>
+
+      <h3>6.2 Compliance with Laws</h3>
+      <p>You are solely responsible for ensuring that your use of the Service and any data obtained through it complies with all applicable laws and regulations, including data protection laws, anti-spam legislation, and industry-specific regulations.</p>
+
+      <h3>6.3 Enforcement</h3>
+      <p>Violation of this Acceptable Use Policy may result in immediate suspension or termination of your account, revocation of API keys, forfeiture of any prepaid fees, and potential legal action. We reserve the right to investigate suspected violations and cooperate with law enforcement authorities.</p>
+    </section>
+
+    <!-- Section 7: Data Licensing -->
+    <section class="section" id="data-licensing">
+      <h2>7. Data Licensing</h2>
+
+      <h3>7.1 License Grant</h3>
+      <p>Subject to your compliance with these Terms and your active subscription, FreshLead grants you a limited, non-exclusive, non-transferable, revocable license to access and use the business data provided through our API solely for your internal business purposes.</p>
+
+      <h3>7.2 Ownership</h3>
+      <p>FreshLead retains all right, title, and interest in and to the Service and the data it provides. This includes all intellectual property rights in the data compilation, selection, arrangement, enhancement, and presentation. Nothing in these Terms transfers any ownership rights to you.</p>
+
+      <div class="highlight-box">
+        <p><strong>Clarification:</strong> You receive a <em>license to use</em> the data, not ownership of it. The underlying business registration data is public record; FreshLead's proprietary value lies in the aggregation, standardization, enrichment, and API delivery of that data.</p>
+      </div>
+
+      <h3>7.3 Permitted Uses</h3>
+      <p>During your subscription, you may:</p>
+      <ul>
+        <li>Integrate API data into your internal applications, CRM systems, and workflows</li>
+        <li>Use data to generate leads, conduct market research, and support business decisions</li>
+        <li>Display data to your end users within your own application, provided it is meaningfully integrated and not presented as a standalone data product</li>
+        <li>Create derivative works and analysis based on the data (e.g., reports, visualizations)</li>
+        <li>Cache data temporarily for performance optimization, subject to reasonable cache expiration periods</li>
+      </ul>
+
+      <h3>7.4 Prohibited Uses</h3>
+      <p>You may not:</p>
+      <ul>
+        <li>Resell, sublicense, distribute, or make the raw data available to third parties as a standalone product</li>
+        <li>Use the data to create a competing business database or API service</li>
+        <li>Remove or alter any proprietary notices or marks included in the data</li>
+        <li>Use the data in any way that violates applicable laws or third-party rights</li>
+        <li>Transfer your license rights to any third party without our written consent</li>
+      </ul>
+
+      <h3>7.5 Data Accuracy</h3>
+      <p>All business data provided through the Service is sourced from public records. While we strive for accuracy and freshness, we do not guarantee that all data is current, complete, or error-free. Government filing delays, data entry errors by original filers, and other factors may affect data quality. You should independently verify critical information before relying on it.</p>
+
+      <h3>7.6 License Termination</h3>
+      <p>Your license to use the data terminates immediately upon:</p>
+      <ul>
+        <li>Expiration or cancellation of your subscription</li>
+        <li>Termination of these Terms for any reason</li>
+        <li>Violation of any provision of these Terms</li>
+      </ul>
+      <p>Upon termination, you must cease all use of the data and destroy any copies in your possession, except as required by applicable law or as integrated into derivative works that do not contain raw data extracts.</p>
+    </section>
+
+    <!-- Section 8: Intellectual Property -->
+    <section class="section" id="intellectual-property">
+      <h2>8. Intellectual Property</h2>
+
+      <h3>8.1 Our Intellectual Property</h3>
+      <p>The Service, including but not limited to its software, code, algorithms, databases, API design, documentation, website content, logos, trademarks, and trade dress, is the exclusive property of FreshLead and its licensors. All rights not expressly granted to you in these Terms are reserved.</p>
+
+      <h3>8.2 Trademarks</h3>
+      <p>"FreshLead," the FreshLead logo, and all related names, logos, product and service names, designs, and slogans are trademarks of FreshLead. You may not use such marks without our prior written permission. All other trademarks appearing on the Service are the property of their respective owners.</p>
+
+      <h3>8.3 Feedback</h3>
+      <p>If you provide us with any feedback, suggestions, ideas, or feature requests ("Feedback"), you grant us a perpetual, irrevocable, royalty-free, worldwide license to use and incorporate such Feedback into our Service without any obligation to compensate you. You represent that you have the right to provide such Feedback and that it does not violate any third-party rights.</p>
+
+      <h3>8.4 Open Source</h3>
+      <p>Certain components of our software may be subject to open-source licenses. Nothing in these Terms restricts your rights under applicable open-source licenses.</p>
+    </section>
+
+    <!-- Section 9: Termination -->
+    <section class="section" id="termination">
+      <h2>9. Termination</h2>
+
+      <h3>9.1 Termination by You</h3>
+      <p>You may terminate your account and these Terms at any time by cancelling your subscription through your account dashboard or by contacting us at <a href="mailto:legal@[DOMAIN].com">legal@[DOMAIN].com</a>. Upon termination:</p>
+      <ul>
+        <li>Your right to access and use the Service immediately ceases</li>
+        <li>Your API keys will be deactivated</li>
+        <li>All outstanding payment obligations remain due</li>
+        <li>Sections that by their nature should survive termination will continue to apply</li>
+      </ul>
+
+      <h3>9.2 Termination by FreshLead</h3>
+      <p>We may suspend or terminate your account and access to the Service immediately, without prior notice, if:</p>
+      <ul>
+        <li>You violate any provision of these Terms</li>
+        <li>Your payment method fails and remains unresolved after reasonable notice</li>
+        <li>Your use poses a security risk or may harm FreshLead or other users</li>
+        <li>You engage in fraudulent or illegal activity</li>
+        <li>We are required to do so by law or court order</li>
+        <li>We discontinue the Service (with reasonable advance notice)</li>
+      </ul>
+
+      <h3>9.3 Effect of Termination</h3>
+      <p>Upon termination for any reason:</p>
+      <ul>
+        <li>All licenses and rights granted to you under these Terms immediately terminate</li>
+        <li>You must immediately cease all use of the Service and delete any data obtained through it</li>
+        <li>We may delete your account data in accordance with our data retention policies</li>
+        <li>FreshLead is not liable to you or any third party for termination of your access</li>
+      </ul>
+
+      <h3>9.4 Pro-Rated Refunds</h3>
+      <p>In the event we terminate your account without cause (not due to a violation of these Terms), we will provide a pro-rated refund of any prepaid subscription fees for the remaining unused portion of the current billing period. No refunds will be issued for terminations due to violation of these Terms.</p>
+    </section>
+
+    <!-- Section 10: Disclaimer of Warranties -->
+    <section class="section" id="disclaimer">
+      <h2>10. Disclaimer of Warranties</h2>
+
+      <div class="warning-box">
+        <p><strong>THE SERVICE IS PROVIDED ON AN "AS IS" AND "AS AVAILABLE" BASIS, WITHOUT WARRANTIES OF ANY KIND, EITHER EXPRESS OR IMPLIED.</strong></p>
+      </div>
+
+      <p>To the fullest extent permitted by applicable law, FreshLead expressly disclaims all warranties, whether express, implied, statutory, or otherwise, including but not limited to:</p>
+      <ul>
+        <li>Any warranty of merchantability, fitness for a particular purpose, title, or non-infringement</li>
+        <li>Any warranty that the Service will be uninterrupted, timely, secure, or error-free</li>
+        <li>Any warranty as to the accuracy, completeness, reliability, or currency of any data provided</li>
+        <li>Any warranty that defects will be corrected or that the Service is free of viruses or other harmful components</li>
+      </ul>
+
+      <h3>10.1 Data Accuracy</h3>
+      <p>Business registration data is sourced from public records maintained by government agencies. We do not create, verify, or guarantee the accuracy of the underlying government records. Data may contain errors, omissions, or outdated information due to delays in government filing updates, data entry errors, or other factors beyond our control.</p>
+
+      <h3>10.2 No Professional Advice</h3>
+      <p>The Service and all data provided are for informational purposes only and do not constitute legal, financial, investment, or professional advice. You should consult with qualified professionals before making business decisions based on data obtained through our Service.</p>
+
+      <h3>10.3 Third-Party Services</h3>
+      <p>We do not warrant or make any representations regarding the reliability, availability, or security of any third-party services integrated with or linked from our Service, including payment processing by Stripe.</p>
+    </section>
+
+    <!-- Section 11: Limitation of Liability -->
+    <section class="section" id="limitation-of-liability">
+      <h2>11. Limitation of Liability</h2>
+
+      <h3>11.1 Limitation of Damages</h3>
+      <p>To the fullest extent permitted by applicable law, in no event shall FreshLead, its directors, employees, partners, agents, suppliers, or licensors be liable for any indirect, incidental, special, consequential, or punitive damages, including without limitation:</p>
+      <ul>
+        <li>Loss of profits, revenue, data, use, goodwill, or other intangible losses</li>
+        <li>Costs of procurement of substitute goods or services</li>
+        <li>Business interruption or loss of business opportunity</li>
+        <li>Any damages arising from reliance on data obtained through the Service</li>
+        <li>Any errors, mistakes, or inaccuracies in the data</li>
+        <li>Any unauthorized access to or use of our secure servers and/or personal information</li>
+      </ul>
+
+      <h3>11.2 Cap on Liability</h3>
+      <p>In no event shall FreshLead's total aggregate liability to you for all claims arising out of or relating to these Terms or the Service exceed the greater of:</p>
+      <ul>
+        <li>The total amount you paid to FreshLead in the 12 months immediately preceding the event giving rise to liability, or</li>
+        <li>One hundred U.S. dollars ($100)</li>
+      </ul>
+
+      <h3>11.3 Exceptions</h3>
+      <p>The limitations in this Section shall not apply to:</p>
+      <ul>
+        <li>Damages caused by FreshLead's gross negligence or willful misconduct</li>
+        <li>Damages for personal injury or death resulting from our negligence</li>
+        <li>Fraud or fraudulent misrepresentation</li>
+        <li>Any liability that cannot be excluded or limited under applicable law</li>
+      </ul>
+
+      <h3>11.4 Assumption of Risk</h3>
+      <p>You acknowledge and agree that your use of the Service is at your sole risk. The limitations of liability in this Section reflect a reasonable allocation of risk between the parties and are a fundamental basis of the bargain between you and FreshLead.</p>
+    </section>
+
+    <!-- Section 12: Indemnification -->
+    <section class="section" id="indemnification">
+      <h2>12. Indemnification</h2>
+      <p>You agree to defend, indemnify, and hold harmless FreshLead and its officers, directors, employees, agents, licensors, and suppliers from and against any and all claims, liabilities, damages, losses, costs, expenses, or fees (including reasonable attorneys' fees) arising out of or relating to:</p>
+      <ul>
+        <li>Your use of the Service, including any data obtained through the API</li>
+        <li>Your violation of these Terms or any applicable law or regulation</li>
+        <li>Your violation of any third-party right, including intellectual property or privacy rights</li>
+        <li>Your content, applications, or products that integrate with the Service</li>
+        <li>Any dispute between you and any third party arising from your use of the Service</li>
+      </ul>
+      <p>FreshLead reserves the right, at its own expense, to assume the exclusive defense and control of any matter subject to indemnification by you. You agree to cooperate with our defense of such claims.</p>
+    </section>
+
+    <!-- Section 13: Governing Law -->
+    <section class="section" id="governing-law">
+      <h2>13. Governing Law</h2>
+
+      <h3>13.1 Applicable Law</h3>
+      <p>These Terms and any dispute arising out of or relating to them shall be governed by and construed in accordance with the laws of the State of [STATE - REPLACE WITH YOUR STATE], United States, without regard to its conflict of law principles.</p>
+
+      <h3>13.2 Jurisdiction</h3>
+      <p>Any legal suit, action, or proceeding arising out of or related to these Terms or the Service shall be instituted exclusively in the federal or state courts located in [COUNTY, STATE - REPLACE WITH YOUR LOCATION], United States. You waive any objection to venue in such courts.</p>
+
+      <h3>13.3 Dispute Resolution</h3>
+      <p>Before filing any claim against FreshLead, you agree to first attempt to resolve the dispute informally by contacting us at <a href="mailto:legal@[DOMAIN].com">legal@[DOMAIN].com</a>. We will make a good faith effort to resolve the dispute within 30 days. If the dispute cannot be resolved informally, either party may pursue remedies through the courts as described above.</p>
+
+      <h3>13.4 Class Action Waiver</h3>
+      <p>To the fullest extent permitted by law, you agree that any proceedings to resolve any dispute shall be conducted only on an individual basis and not in a class, consolidated, or representative action. You waive any right to participate in class actions.</p>
+
+      <h3>13.5 Injunctive Relief</h3>
+      <p>Notwithstanding the above, FreshLead may seek injunctive or other equitable relief in any court of competent jurisdiction to protect its intellectual property rights or prevent irreparable harm.</p>
+    </section>
+
+    <!-- Section 14: Changes to Terms -->
+    <section class="section" id="changes-to-terms">
+      <h2>14. Changes to Terms</h2>
+      <p>We reserve the right to modify these Terms at any time. We will provide notice of material changes by:</p>
+      <ul>
+        <li>Posting the updated Terms on this page with a revised "Effective Date"</li>
+        <li>Sending an email notification to the address associated with your account at least 30 days before the changes take effect</li>
+        <li>Displaying a prominent notice in your dashboard upon login</li>
+      </ul>
+      <p>Material changes include modifications to pricing, subscription terms, acceptable use policies, liability limitations, or arbitration provisions. Minor changes (typographical corrections, clarifications) may be made without advance notice.</p>
+      <p>Your continued use of the Service after the effective date of the revised Terms constitutes your acceptance of the changes. If you do not agree to the revised Terms, you must stop using the Service and cancel your subscription.</p>
+    </section>
+
+    <!-- Section 15: Contact Information -->
+    <section class="section" id="contact-information">
+      <div class="contact-section">
+        <h2>15. Contact Information</h2>
+        <p>If you have any questions, concerns, or notices regarding these Terms of Service, please contact us:</p>
+        <a href="mailto:legal@[DOMAIN].com" class="contact-email">legal@[DOMAIN].com</a>
+        <div class="contact-address">
+          <strong>FreshLead</strong><br>
+          Legal Department<br>
+          [COMPANY ADDRESS - REPLACE WITH YOUR ADDRESS]<br>
+          [CITY, STATE ZIP - REPLACE WITH YOUR LOCATION]<br>
+          United States
+        </div>
+        <p style="margin-top: 1.5rem; font-size: 0.85rem; color: var(--text-muted);">
+          <em>We aim to respond to all inquiries within 2 business days.</em>
+        </p>
+      </div>
+    </section>
+
+    <!-- Severability -->
+    <section class="section" id="severability">
+      <h2>Severability</h2>
+      <p>If any provision of these Terms is held to be invalid, illegal, or unenforceable by a court of competent jurisdiction, such provision shall be modified to the minimum extent necessary to make it valid and enforceable, and the remaining provisions shall continue in full force and effect.</p>
+    </section>
+
+    <!-- Entire Agreement -->
+    <section class="section" id="entire-agreement">
+      <h2>Entire Agreement</h2>
+      <p>These Terms, together with our <a href="/privacy.html">Privacy Policy</a> and any other policies or agreements expressly incorporated by reference, constitute the entire agreement between you and FreshLead regarding the Service and supersede all prior and contemporaneous agreements, proposals, or representations, whether written or oral.</p>
+    </section>
+
+    <!-- Waiver -->
+    <section class="section" id="waiver">
+      <h2>Waiver</h2>
+      <p>Our failure to enforce any right or provision of these Terms shall not be considered a waiver of such right or provision. A waiver of any provision will be effective only if in writing and signed by an authorized representative of FreshLead.</p>
+    </section>
+
+  </main>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <p>&copy; 2025 FreshLead. All rights reserved. | <a href="/privacy.html">Privacy Policy</a> | <a href="/terms.html">Terms of Service</a></p>
+  </footer>
+
+  <!-- Back to Top -->
+  <button class="back-to-top" onclick="window.scrollTo({top: 0, behavior: 'smooth'});" aria-label="Back to top">&#8593;</button>
+
+  <script>
+    // Show/hide back-to-top button
+    const backToTop = document.querySelector('.back-to-top');
+    window.addEventListener('scroll', () => {
+      if (window.scrollY > 500) {
+        backToTop.classList.add('visible');
+      } else {
+        backToTop.classList.remove('visible');
+      }
+    });
+  </script>
+
+</body>
+</html>

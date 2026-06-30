@@ -1,0 +1,1017 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="FreshLead API Privacy Policy - Learn how we collect, use, and protect business data.">
+  <meta name="robots" content="index, follow">
+  <title>Privacy Policy | FreshLead API</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E🔒%3C/text%3E%3C/svg%3E">
+  <style>
+    :root {
+      --bg-primary: #0F172A;
+      --bg-secondary: #1E293B;
+      --bg-tertiary: #334155;
+      --text-primary: #F8FAFC;
+      --text-secondary: #CBD5E1;
+      --text-muted: #94A3B8;
+      --accent: #38BDF8;
+      --accent-hover: #7DD3FC;
+      --border: #334155;
+      --success: #34D399;
+      --warning: #FBBF24;
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+      background-color: var(--bg-primary);
+      color: var(--text-primary);
+      line-height: 1.7;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    a {
+      color: var(--accent);
+      text-decoration: none;
+      transition: color 0.2s ease;
+    }
+
+    a:hover {
+      color: var(--accent-hover);
+      text-decoration: underline;
+    }
+
+    /* Header */
+    .header {
+      background: linear-gradient(135deg, var(--bg-primary) 0%, var(--bg-secondary) 100%);
+      border-bottom: 1px solid var(--border);
+      padding: 1.5rem 2rem;
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      backdrop-filter: blur(10px);
+    }
+
+    .header-content {
+      max-width: 1100px;
+      margin: 0 auto;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 1rem;
+    }
+
+    .logo {
+      font-size: 1.5rem;
+      font-weight: 700;
+      color: var(--text-primary);
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
+    .logo span {
+      color: var(--accent);
+    }
+
+    .back-link {
+      font-size: 0.95rem;
+      padding: 0.5rem 1.25rem;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      color: var(--text-secondary);
+      transition: all 0.2s ease;
+    }
+
+    .back-link:hover {
+      background: var(--bg-secondary);
+      color: var(--accent);
+      text-decoration: none;
+    }
+
+    /* Hero */
+    .hero {
+      text-align: center;
+      padding: 4rem 2rem 3rem;
+      background: linear-gradient(180deg, var(--bg-secondary) 0%, var(--bg-primary) 100%);
+    }
+
+    .hero h1 {
+      font-size: clamp(2rem, 5vw, 3rem);
+      font-weight: 800;
+      margin-bottom: 0.75rem;
+      letter-spacing: -0.02em;
+    }
+
+    .hero h1 span {
+      color: var(--accent);
+    }
+
+    .hero .subtitle {
+      color: var(--text-muted);
+      font-size: 1.1rem;
+      max-width: 600px;
+      margin: 0 auto 1.5rem;
+    }
+
+    .last-updated {
+      display: inline-block;
+      background: var(--bg-tertiary);
+      color: var(--text-muted);
+      padding: 0.35rem 1rem;
+      border-radius: 20px;
+      font-size: 0.85rem;
+      border: 1px solid var(--border);
+    }
+
+    /* Main Content */
+    .container {
+      max-width: 800px;
+      margin: 0 auto;
+      padding: 0 2rem 4rem;
+    }
+
+    .section {
+      margin-bottom: 3rem;
+      scroll-margin-top: 100px;
+    }
+
+    .section h2 {
+      font-size: 1.5rem;
+      font-weight: 700;
+      margin-bottom: 1.25rem;
+      padding-bottom: 0.75rem;
+      border-bottom: 2px solid var(--accent);
+      display: inline-block;
+      color: var(--text-primary);
+    }
+
+    .section h3 {
+      font-size: 1.15rem;
+      font-weight: 600;
+      margin: 1.5rem 0 0.75rem;
+      color: var(--accent);
+    }
+
+    .section p {
+      margin-bottom: 1rem;
+      color: var(--text-secondary);
+    }
+
+    .section ul {
+      margin: 0.75rem 0 1rem 1.5rem;
+      color: var(--text-secondary);
+    }
+
+    .section ul li {
+      margin-bottom: 0.5rem;
+    }
+
+    .section strong {
+      color: var(--text-primary);
+      font-weight: 600;
+    }
+
+    /* Info Cards */
+    .info-card {
+      background: var(--bg-secondary);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 1.5rem;
+      margin: 1.25rem 0;
+    }
+
+    .info-card h4 {
+      font-size: 1rem;
+      font-weight: 600;
+      color: var(--accent);
+      margin-bottom: 0.75rem;
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
+    .info-card p,
+    .info-card ul {
+      color: var(--text-secondary);
+      font-size: 0.95rem;
+      margin: 0;
+    }
+
+    .info-card ul {
+      margin-left: 1.25rem;
+    }
+
+    .info-card ul li {
+      margin-bottom: 0.35rem;
+    }
+
+    /* Table */
+    .data-table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 1.25rem 0;
+      font-size: 0.95rem;
+    }
+
+    .data-table thead {
+      background: var(--bg-tertiary);
+    }
+
+    .data-table th {
+      text-align: left;
+      padding: 0.85rem 1rem;
+      font-weight: 600;
+      color: var(--text-primary);
+      border-bottom: 2px solid var(--border);
+    }
+
+    .data-table td {
+      padding: 0.85rem 1rem;
+      border-bottom: 1px solid var(--border);
+      color: var(--text-secondary);
+      vertical-align: top;
+    }
+
+    .data-table tbody tr:hover {
+      background: var(--bg-secondary);
+    }
+
+    /* Highlight Box */
+    .highlight-box {
+      background: linear-gradient(135deg, rgba(56, 189, 248, 0.1) 0%, rgba(56, 189, 248, 0.05) 100%);
+      border: 1px solid rgba(56, 189, 248, 0.25);
+      border-radius: 12px;
+      padding: 1.5rem;
+      margin: 1.25rem 0;
+    }
+
+    .highlight-box p {
+      margin: 0;
+      color: var(--text-secondary);
+    }
+
+    .highlight-box strong {
+      color: var(--accent);
+    }
+
+    /* Rights Grid */
+    .rights-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 1rem;
+      margin: 1.25rem 0;
+    }
+
+    .right-item {
+      background: var(--bg-secondary);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 1.25rem;
+    }
+
+    .right-item h4 {
+      font-size: 0.95rem;
+      font-weight: 600;
+      color: var(--accent);
+      margin-bottom: 0.5rem;
+    }
+
+    .right-item p {
+      font-size: 0.9rem;
+      color: var(--text-muted);
+      margin: 0;
+    }
+
+    /* Contact Section */
+    .contact-section {
+      background: var(--bg-secondary);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 2.5rem;
+      text-align: center;
+      margin-top: 3rem;
+    }
+
+    .contact-section h2 {
+      border: none;
+      display: block;
+      margin-bottom: 1rem;
+    }
+
+    .contact-section p {
+      color: var(--text-muted);
+      margin-bottom: 1.5rem;
+    }
+
+    .contact-email {
+      display: inline-block;
+      background: var(--accent);
+      color: var(--bg-primary);
+      padding: 0.75rem 2rem;
+      border-radius: 8px;
+      font-weight: 600;
+      font-size: 1.05rem;
+      transition: all 0.2s ease;
+    }
+
+    .contact-email:hover {
+      background: var(--accent-hover);
+      text-decoration: none;
+      color: var(--bg-primary);
+    }
+
+    .contact-address {
+      margin-top: 1.5rem;
+      font-size: 0.9rem;
+      color: var(--text-muted);
+      line-height: 1.6;
+    }
+
+    /* Footer */
+    .footer {
+      border-top: 1px solid var(--border);
+      padding: 2rem;
+      text-align: center;
+      color: var(--text-muted);
+      font-size: 0.9rem;
+    }
+
+    .footer a {
+      color: var(--text-muted);
+      text-decoration: underline;
+    }
+
+    /* Anchor offset for sticky header */
+    .section-anchor {
+      scroll-margin-top: 100px;
+    }
+
+    /* Responsive */
+    @media (max-width: 640px) {
+      .header-content {
+        flex-direction: column;
+        align-items: flex-start;
+      }
+
+      .hero {
+        padding: 2.5rem 1.5rem 2rem;
+      }
+
+      .container {
+        padding: 0 1.25rem 3rem;
+      }
+
+      .contact-section {
+        padding: 1.75rem 1.25rem;
+      }
+
+      .rights-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .data-table {
+        font-size: 0.85rem;
+      }
+
+      .data-table th,
+      .data-table td {
+        padding: 0.65rem 0.75rem;
+      }
+    }
+
+    /* Print styles */
+    @media print {
+      body {
+        background: white;
+        color: black;
+      }
+
+      .header,
+      .hero {
+        background: white;
+        border-bottom: 1px solid #ccc;
+      }
+
+      .section h2 {
+        color: black;
+        border-bottom-color: #333;
+      }
+    }
+
+    /* Back to top */
+    .back-to-top {
+      position: fixed;
+      bottom: 2rem;
+      right: 2rem;
+      background: var(--bg-tertiary);
+      color: var(--text-primary);
+      width: 44px;
+      height: 44px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border: 1px solid var(--border);
+      cursor: pointer;
+      opacity: 0;
+      visibility: hidden;
+      transition: all 0.3s ease;
+      z-index: 99;
+      font-size: 1.25rem;
+    }
+
+    .back-to-top.visible {
+      opacity: 1;
+      visibility: visible;
+    }
+
+    .back-to-top:hover {
+      background: var(--accent);
+      color: var(--bg-primary);
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Header -->
+  <header class="header">
+    <div class="header-content">
+      <a href="/" class="logo">
+        <svg width="28" height="28" viewBox="0 0 28 28" fill="none" style="vertical-align: middle; margin-right: 0.25rem;">
+          <rect width="28" height="28" rx="6" fill="#38BDF8"/>
+          <path d="M8 14h4v8H8zM12 10h4v12h-4zM16 6h4v16h-4z" fill="#0F172A"/>
+        </svg>
+        Fresh<span>Lead</span>
+      </a>
+      <a href="/" class="back-link">&#8592; Back to Home</a>
+    </div>
+  </header>
+
+  <!-- Hero -->
+  <section class="hero">
+    <h1><span>Privacy</span> Policy</h1>
+    <p class="subtitle">How FreshLead collects, uses, and protects data. Transparency you can trust.</p>
+    <span class="last-updated">Last Updated: June 2025</span>
+  </section>
+
+  <!-- Main Content -->
+  <main class="container">
+
+    <!-- Section 1: Introduction -->
+    <section class="section" id="introduction">
+      <h2>1. Introduction</h2>
+      <p>FreshLead ("we," "our," or "us") is committed to protecting your privacy. This Privacy Policy explains how we collect, use, store, and safeguard information when you use our website, API services, and related offerings (collectively, the "Service").</p>
+      <p>FreshLead provides a B2B data-as-a-service platform that aggregates publicly available business registration data from government sources and makes it accessible via API. We do not collect, process, or store personal data about individuals. All data provided through our Service relates exclusively to business entities.</p>
+      <div class="highlight-box">
+        <p><strong>Key Point:</strong> FreshLead only processes business entity data from public records. We do not handle personal data about individual consumers. This makes our privacy practices straightforward and transparent.</p>
+      </div>
+      <p>By accessing or using our Service, you agree to the collection and use of information in accordance with this policy. If you do not agree with this policy, please do not use our Service.</p>
+    </section>
+
+    <!-- Section 2: Information We Collect -->
+    <section class="section" id="information-we-collect">
+      <h2>2. Information We Collect</h2>
+      <p>We collect and process several categories of information to provide and improve our Service:</p>
+
+      <h3>2.1 Business Registration Data (Service Data)</h3>
+      <p>The core of our Service is business entity information sourced exclusively from public records. This data may include:</p>
+      <ul>
+        <li>Business legal name, trade name, and DBA names</li>
+        <li>Entity type (corporation, LLC, partnership, etc.)</li>
+        <li>State and date of incorporation or registration</li>
+        <li>Business addresses (registered agent, principal office, mailing)</li>
+        <li>Status (active, dissolved, suspended, etc.)</li>
+        <li>Officer and director names (when publicly filed)</li>
+        <li>Business purpose or NAICS/SIC codes</li>
+        <li>Filing history and amendment records</li>
+      </ul>
+      <div class="highlight-box">
+        <p><strong>Important:</strong> All business data we provide is sourced from publicly available government records and open data APIs. This information is already published by government agencies and is not private personal information.</p>
+      </div>
+
+      <h3>2.2 Account Information</h3>
+      <p>When you register for a FreshLead account, we collect:</p>
+      <ul>
+        <li>Your name and email address</li>
+        <li>Company or organization name</li>
+        <li>Password (stored using industry-standard hashing)</li>
+        <li>Billing information (name, billing address)</li>
+      </ul>
+
+      <h3>2.3 Usage Data and Analytics</h3>
+      <p>We automatically collect certain information about how you interact with our Service:</p>
+      <ul>
+        <li>API request logs (endpoints called, timestamps, response status)</li>
+        <li>IP address and geographic region (for rate limiting and security)</li>
+        <li>Browser type and version, device information</li>
+        <li>Pages visited on our website and time spent</li>
+        <li>Referral source</li>
+      </ul>
+
+      <h3>2.4 Payment Information</h3>
+      <p>All payments are processed through <strong>Stripe, Inc.</strong>, a PCI-DSS compliant payment processor. FreshLead does not store complete credit card numbers or bank account details on our servers. We receive from Stripe:</p>
+      <ul>
+        <li>Payment confirmation and transaction IDs</li>
+        <li>Subscription status and billing history</li>
+        <li>Last four digits of payment method (for reference)</li>
+        <li>Expiration date of payment method</li>
+      </ul>
+    </section>
+
+    <!-- Section 3: How We Use Information -->
+    <section class="section" id="how-we-use-information">
+      <h2>3. How We Use Information</h2>
+      <p>We use the information we collect for the following purposes:</p>
+
+      <div class="info-card">
+        <h4>&#9889; Provide and Maintain the Service</h4>
+        <ul>
+          <li>Deliver API access to business registration data</li>
+          <li>Authenticate API requests and enforce rate limits</li>
+          <li>Manage your account and subscription tier</li>
+          <li>Provide customer support and technical assistance</li>
+        </ul>
+      </div>
+
+      <div class="info-card">
+        <h4>&#128202; Analytics and Improvement</h4>
+        <ul>
+          <li>Monitor API performance and system health</li>
+          <li>Analyze usage patterns to improve data coverage</li>
+          <li>Identify and fix technical issues</li>
+          <li>Develop new features and data sources</li>
+        </ul>
+      </div>
+
+      <div class="info-card">
+        <h4>&#128241; Communications</h4>
+        <ul>
+          <li>Send service-related notifications (maintenance, API changes, security alerts)</li>
+          <li>Respond to support requests and inquiries</li>
+          <li>Send billing and subscription-related communications</li>
+          <li>Marketing communications (only with your consent, opt-out available)</li>
+        </ul>
+      </div>
+
+      <div class="info-card">
+        <h4>&#128272; Security and Compliance</h4>
+        <ul>
+          <li>Detect and prevent fraud, abuse, and unauthorized access</li>
+          <li>Enforce our Terms of Service and Acceptable Use Policy</li>
+          <li>Comply with legal obligations and respond to lawful requests</li>
+          <li>Protect the rights and safety of our users and the public</li>
+        </ul>
+      </div>
+
+      <div class="info-card">
+        <h4>&#128179; Billing</h4>
+        <ul>
+          <li>Process subscription payments through Stripe</li>
+          <li>Manage invoicing, renewals, and cancellations</li>
+          <li>Handle billing disputes and refunds</li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- Section 4: Data Sources and Legal Basis -->
+    <section class="section" id="data-sources-and-legal-basis">
+      <h2>4. Data Sources and Legal Basis</h2>
+
+      <h3>4.1 Our Data Sources</h3>
+      <p>FreshLead aggregates business registration data exclusively from publicly available sources, including but not limited to:</p>
+      <ul>
+        <li><strong>Secretary of State websites</strong> across all 50 U.S. states and territories</li>
+        <li><strong>OpenCorporates API</strong> and other open business registries</li>
+        <li><strong>Local, county, and municipal business registration records</strong></li>
+        <li><strong>Federal business databases</strong> where publicly available</li>
+      </ul>
+      <p>This information is published by government agencies as a matter of public record and is freely accessible to the general public. We do not obtain business data through private sources, confidential channels, or any means that would violate privacy expectations.</p>
+
+      <h3>4.2 Legal Basis for Processing (GDPR)</h3>
+      <p>Under the General Data Protection Regulation (GDPR), our legal basis for processing data depends on the type of data:</p>
+
+      <table class="data-table">
+        <thead>
+          <tr>
+            <th>Data Category</th>
+            <th>Legal Basis</th>
+            <th>Explanation</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>Business registration data</td>
+            <td>Legitimate interest (Art. 6(1)(f))</td>
+            <td>Business entity data is public record; processing furthers legitimate commercial interests</td>
+          </tr>
+          <tr>
+            <td>Account information</td>
+            <td>Contract necessity (Art. 6(1)(b))</td>
+            <td>Required to provide the Service under our Terms</td>
+          </tr>
+          <tr>
+            <td>Usage analytics</td>
+            <td>Legitimate interest (Art. 6(1)(f))</td>
+            <td>Improving service quality and security</td>
+          </tr>
+          <tr>
+            <td>Marketing communications</td>
+            <td>Consent (Art. 6(1)(a))</td>
+            <td>Only with explicit opt-in; can be withdrawn anytime</td>
+          </tr>
+        </tbody>
+      </table>
+
+      <h3>4.3 Legitimate Interest Assessment</h3>
+      <p>We have conducted a balancing test and determined that our legitimate interests in providing business data services do not override the fundamental rights and freedoms of data subjects. This is because:</p>
+      <ul>
+        <li>All data is already publicly available through government channels</li>
+        <li>Data relates to business entities, not private individuals</li>
+        <li>We do not process sensitive categories of personal data</li>
+        <li>We provide transparency through this Privacy Policy</li>
+        <li>Individuals retain all rights to access, correct, or object to processing</li>
+      </ul>
+    </section>
+
+    <!-- Section 5: Information Sharing -->
+    <section class="section" id="information-sharing">
+      <h2>5. Information Sharing</h2>
+
+      <h3>5.1 We Do Not Sell Your Data</h3>
+      <div class="highlight-box">
+        <p><strong>FreshLead does not sell, rent, or trade your personal information or API usage data to third parties.</strong> Your business and account information is kept confidential and used solely to provide our Service.</p>
+      </div>
+
+      <h3>5.2 Service Providers</h3>
+      <p>We share information only with trusted third-party service providers who assist us in operating our Service. These providers are contractually bound to use your information only for the purposes we specify and to maintain appropriate security measures.</p>
+
+      <table class="data-table">
+        <thead>
+          <tr>
+            <th>Provider</th>
+            <th>Purpose</th>
+            <th>Data Shared</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>Stripe, Inc.</td>
+            <td>Payment processing and subscription management</td>
+            <td>Billing information, payment method details</td>
+          </tr>
+          <tr>
+            <td>Cloud hosting provider (AWS/GCP/Azure)</td>
+            <td>Infrastructure hosting and data storage</td>
+            <td>All service data (encrypted at rest and in transit)</td>
+          </tr>
+          <tr>
+            <td>Analytics provider</td>
+            <td>Usage analytics and error monitoring</td>
+            <td>Anonymized usage data, error logs</td>
+          </tr>
+          <tr>
+            <td>Email service provider</td>
+            <td>Transactional and marketing email delivery</td>
+            <td>Email address, name</td>
+          </tr>
+        </tbody>
+      </table>
+
+      <h3>5.3 Legal Requirements</h3>
+      <p>We may disclose your information if required to do so by law or in response to valid requests by public authorities, including:</p>
+      <ul>
+        <li>Subpoenas, court orders, or other legal process</li>
+        <li>Investigation of potential violations of our Terms of Service</li>
+        <li>Detection and prevention of fraud or security incidents</li>
+        <li>Protection of our rights, property, or safety, and that of our users</li>
+      </ul>
+
+      <h3>5.4 Business Transfers</h3>
+      <p>If FreshLead is involved in a merger, acquisition, or sale of all or a portion of its assets, your information may be transferred as part of that transaction. We will notify you via email and/or a prominent notice on our website of any change in ownership or uses of your information.</p>
+    </section>
+
+    <!-- Section 6: Data Security -->
+    <section class="section" id="data-security">
+      <h2>6. Data Security</h2>
+      <p>We take the security of your data seriously and implement industry-standard measures to protect it:</p>
+
+      <div class="info-card">
+        <h4>&#128274; Encryption</h4>
+        <ul>
+          <li><strong>Transit:</strong> All data transmitted between your systems and our API is encrypted using TLS 1.2 or higher</li>
+          <li><strong>At Rest:</strong> All stored data is encrypted using AES-256 encryption</li>
+          <li><strong>API Keys:</strong> All API keys are hashed before storage; we cannot retrieve your original key</li>
+        </ul>
+      </div>
+
+      <div class="info-card">
+        <h4>&#128101; Access Controls</h4>
+        <ul>
+          <li>Role-based access control (RBAC) for all internal systems</li>
+          <li>Multi-factor authentication (MFA) required for all employee accounts</li>
+          <li>Principle of least privilege: employees only access data necessary for their role</li>
+          <li>Regular access reviews and automated de-provisioning</li>
+        </ul>
+      </div>
+
+      <div class="info-card">
+        <h4>&#127918; Monitoring and Auditing</h4>
+        <ul>
+          <li>24/7 automated monitoring of all systems and infrastructure</li>
+          <li>Comprehensive audit logs of all data access and administrative actions</li>
+          <li>Intrusion detection and prevention systems (IDS/IPS)</li>
+          <li>Automated vulnerability scanning and penetration testing</li>
+        </ul>
+      </div>
+
+      <div class="info-card">
+        <h4>&#128208; Infrastructure</h4>
+        <ul>
+          <li>Hosting on SOC 2 Type II certified cloud infrastructure</li>
+          <li>Network segmentation and firewalls</li>
+          <li>DDoS protection and traffic filtering</li>
+          <li>Regular security patches and updates</li>
+        </ul>
+      </div>
+
+      <p>Despite these measures, no method of transmission over the Internet or electronic storage is 100% secure. While we strive to use commercially acceptable means to protect your information, we cannot guarantee absolute security.</p>
+
+      <h3>Incident Response</h3>
+      <p>In the event of a data breach that affects your personal information, we will notify you and the relevant supervisory authority within 72 hours of becoming aware of the breach, as required by applicable law. Our incident response plan includes containment, investigation, remediation, and notification procedures.</p>
+    </section>
+
+    <!-- Section 7: Data Retention -->
+    <section class="section" id="data-retention">
+      <h2>7. Data Retention</h2>
+      <p>We retain your information only for as long as necessary to fulfill the purposes outlined in this Privacy Policy:</p>
+
+      <table class="data-table">
+        <thead>
+          <tr>
+            <th>Data Type</th>
+            <th>Retention Period</th>
+            <th>Rationale</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>Account information</td>
+            <td>Duration of account + 30 days after deletion</td>
+            <td>To provide service and allow account recovery</td>
+          </tr>
+          <tr>
+            <td>API request logs</td>
+            <td>90 days</td>
+            <td>For debugging, security, and rate limit enforcement</td>
+          </tr>
+          <tr>
+            <td>Billing records</td>
+            <td>7 years (per tax/regulatory requirements)</td>
+            <td>Legal and accounting compliance</td>
+          </tr>
+          <tr>
+            <td>Business registration data</td>
+            <td>Continuously updated; historical versions may be retained</td>
+            <td>To provide accurate and historical business records</td>
+          </tr>
+          <tr>
+            <td>Marketing preferences</td>
+            <td>Until consent is withdrawn</td>
+            <td>To respect user communication preferences</td>
+          </tr>
+        </tbody>
+      </table>
+
+      <p>When your information is no longer needed, we will securely delete or anonymize it in accordance with our data retention schedule. You may request deletion of your account and associated data at any time by contacting us at <a href="mailto:privacy@[DOMAIN].com">privacy@[DOMAIN].com</a>.</p>
+    </section>
+
+    <!-- Section 8: Your Rights -->
+    <section class="section" id="your-rights">
+      <h2>8. Your Rights</h2>
+      <p>Depending on your location, you may have certain rights regarding your personal information. FreshLead is committed to helping you exercise these rights.</p>
+
+      <h3>8.1 GDPR Rights (for EU/EEA Residents)</h3>
+      <div class="rights-grid">
+        <div class="right-item">
+          <h4>Right to Access</h4>
+          <p>You can request a copy of all personal data we hold about you.</p>
+        </div>
+        <div class="right-item">
+          <h4>Right to Rectification</h4>
+          <p>You can request correction of inaccurate or incomplete data.</p>
+        </div>
+        <div class="right-item">
+          <h4>Right to Erasure</h4>
+          <p>You can request deletion of your personal data ("right to be forgotten").</p>
+        </div>
+        <div class="right-item">
+          <h4>Right to Restrict Processing</h4>
+          <p>You can request that we limit how we use your data.</p>
+        </div>
+        <div class="right-item">
+          <h4>Right to Data Portability</h4>
+          <p>You can request your data in a structured, machine-readable format.</p>
+        </div>
+        <div class="right-item">
+          <h4>Right to Object</h4>
+          <p>You can object to processing based on legitimate interests or direct marketing.</p>
+        </div>
+        <div class="right-item">
+          <h4>Right to Withdraw Consent</h4>
+          <p>Where we rely on consent, you can withdraw it at any time.</p>
+        </div>
+        <div class="right-item">
+          <h4>Right to Complain</h4>
+          <p>You can lodge a complaint with your local data protection authority.</p>
+        </div>
+      </div>
+
+      <h3>8.2 CCPA/CPRA Rights (for California Residents)</h3>
+      <p>Under the California Consumer Privacy Act (CCPA) and California Privacy Rights Act (CPRA), California residents have the following rights:</p>
+      <ul>
+        <li><strong>Right to Know:</strong> Request disclosure of the categories and specific pieces of personal information we have collected about you</li>
+        <li><strong>Right to Delete:</strong> Request deletion of personal information we have collected from you</li>
+        <li><strong>Right to Opt-Out:</strong> Opt-out of the "sale" or "sharing" of personal information (note: FreshLead does not sell personal information)</li>
+        <li><strong>Right to Non-Discrimination:</strong> We will not discriminate against you for exercising your CCPA rights</li>
+        <li><strong>Right to Correct:</strong> Request correction of inaccurate personal information</li>
+        <li><strong>Right to Limit Use:</strong> Limit the use of sensitive personal information (where applicable)</li>
+      </ul>
+
+      <h3>8.3 How to Exercise Your Rights</h3>
+      <p>To exercise any of these rights, please contact us at <a href="mailto:privacy@[DOMAIN].com">privacy@[DOMAIN].com</a> with the subject line "Privacy Rights Request." Please include:</p>
+      <ul>
+        <li>Your full name and email address associated with your account</li>
+        <li>The specific right you wish to exercise</li>
+        <li>Any additional information needed to verify your identity</li>
+      </ul>
+      <p>We will respond to all verified requests within 30 days as required by law. If we need more time, we will inform you of the reason and extension period.</p>
+
+      <h3>8.4 Authorized Agents</h3>
+      <p>You may designate an authorized agent to make a request on your behalf. The agent must provide proof of authorization and we may require verification of your identity directly with you.</p>
+    </section>
+
+    <!-- Section 9: Cookies and Tracking -->
+    <section class="section" id="cookies-and-tracking">
+      <h2>9. Cookies and Tracking</h2>
+
+      <h3>9.1 What Are Cookies</h3>
+      <p>Cookies are small text files that are stored on your device when you visit a website. They are widely used to make websites work more efficiently and provide information to website owners.</p>
+
+      <h3>9.2 How We Use Cookies</h3>
+      <p>FreshLead uses cookies and similar technologies for the following purposes:</p>
+
+      <table class="data-table">
+        <thead>
+          <tr>
+            <th>Category</th>
+            <th>Purpose</th>
+            <th>Duration</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>Essential</td>
+            <td>Authentication, session management, security</td>
+            <td>Session / Up to 30 days</td>
+          </tr>
+          <tr>
+            <td>Preferences</td>
+            <td>Remember your settings and preferences</td>
+            <td>Up to 1 year</td>
+          </tr>
+          <tr>
+            <td>Analytics</td>
+            <td>Understand how visitors interact with our website</td>
+            <td>Up to 2 years</td>
+          </tr>
+        </tbody>
+      </table>
+
+      <h3>9.3 Managing Cookies</h3>
+      <p>Most web browsers allow you to control cookies through their settings. You can:</p>
+      <ul>
+        <li>Delete existing cookies from your browser</li>
+        <li>Block all cookies from being set</li>
+        <li>Block third-party cookies while allowing first-party cookies</li>
+        <li>Receive a notification before a cookie is set</li>
+      </ul>
+      <p>Please note that disabling essential cookies may affect the functionality of our Service. For more information about managing cookies, visit <a href="https://www.allaboutcookies.org" target="_blank" rel="noopener noreferrer">allaboutcookies.org</a>.</p>
+
+      <h3>9.4 Analytics and Tracking</h3>
+      <p>We use privacy-focused analytics tools to understand website usage. These tools may collect information such as your IP address (anonymized), browser type, pages visited, and time spent. This data helps us improve our website and Service. We do not use this data to identify individual users.</p>
+    </section>
+
+    <!-- Section 10: Third-Party Services -->
+    <section class="section" id="third-party-services">
+      <h2>10. Third-Party Services</h2>
+      <p>Our Service integrates with or may contain links to third-party services. This Privacy Policy does not apply to those services, and we encourage you to review their privacy policies.</p>
+
+      <h3>10.1 Payment Processing: Stripe</h3>
+      <p>All payments are processed by <strong>Stripe, Inc.</strong> When you provide payment information, it is transmitted directly to Stripe and is subject to Stripe's Privacy Policy. FreshLead does not store complete payment card details.</p>
+      <ul>
+        <li>Stripe Privacy Policy: <a href="https://stripe.com/privacy" target="_blank" rel="noopener noreferrer">stripe.com/privacy</a></li>
+        <li>Stripe Security: <a href="https://stripe.com/docs/security" target="_blank" rel="noopener noreferrer">stripe.com/docs/security</a></li>
+      </ul>
+
+      <h3>10.2 Hosting and Infrastructure</h3>
+      <p>We use industry-leading cloud infrastructure providers to host our Service. These providers maintain robust security certifications and process data in accordance with our instructions.</p>
+
+      <h3>10.3 External Links</h3>
+      <p>Our website may contain links to external sites, including government business registries and our data sources. We are not responsible for the content or privacy practices of these external sites.</p>
+    </section>
+
+    <!-- Section 11: Children's Privacy -->
+    <section class="section" id="childrens-privacy">
+      <h2>11. Children's Privacy</h2>
+      <p>FreshLead's Service is intended for business use and is not directed to individuals under the age of <strong>16</strong>. We do not knowingly collect personal information from children under 16.</p>
+      <p>If you are a parent or guardian and believe that your child under 16 has provided personal information to us, please contact us immediately at <a href="mailto:privacy@[DOMAIN].com">privacy@[DOMAIN].com</a>. If we become aware that we have collected personal information from a child under 16 without verification of parental consent, we will take steps to remove that information from our servers.</p>
+      <div class="highlight-box">
+        <p><strong>Note:</strong> FreshLead only processes business entity data. We do not collect or process any personal data about minors or consumers in general.</p>
+      </div>
+    </section>
+
+    <!-- Section 12: International Transfers -->
+    <section class="section" id="international-transfers">
+      <h2>12. International Transfers</h2>
+      <p>FreshLead is based in the United States. If you are accessing our Service from outside the United States, please be aware that your information may be transferred to, stored, and processed in the United States or other countries where our service providers operate.</p>
+
+      <h3>12.1 GDPR Safeguards</h3>
+      <p>For transfers of personal data from the European Economic Area (EEA), United Kingdom, or Switzerland to the United States, we implement appropriate safeguards as required by GDPR:</p>
+      <ul>
+        <li><strong>Standard Contractual Clauses (SCCs):</strong> We use EU Commission-approved Standard Contractual Clauses with our service providers to ensure adequate protection of personal data</li>
+        <li><strong>Adequacy Decisions:</strong> Where applicable, we rely on adequacy decisions made by the European Commission regarding the destination country</li>
+        <li><strong>Data Processing Agreements:</strong> All service providers sign data processing agreements with appropriate security and confidentiality provisions</li>
+      </ul>
+
+      <h3>12.2 UK and Swiss Transfers</h3>
+      <p>For data transfers from the United Kingdom, we comply with the UK GDPR and use the UK Addendum to the EU SCCs where required. For transfers from Switzerland, we adhere to the Swiss Federal Act on Data Protection (FADP) requirements.</p>
+
+      <p>If you have questions about international data transfers, please contact us at <a href="mailto:privacy@[DOMAIN].com">privacy@[DOMAIN].com</a>.</p>
+    </section>
+
+    <!-- Section 13: Changes to This Policy -->
+    <section class="section" id="changes-to-policy">
+      <h2>13. Changes to This Policy</h2>
+      <p>We may update this Privacy Policy from time to time to reflect changes in our practices, legal requirements, or Service features. When we make material changes:</p>
+      <ul>
+        <li>We will post the updated policy on this page with a revised "Last Updated" date</li>
+        <li>We will notify you via email at least 30 days before the changes take effect</li>
+        <li>We will display a prominent notice on our website dashboard</li>
+      </ul>
+      <p>We encourage you to review this Privacy Policy periodically. Your continued use of the Service after any changes constitutes acceptance of the updated policy. If you do not agree with the changes, you may cancel your subscription and stop using the Service.</p>
+    </section>
+
+    <!-- Section 14: Contact Information -->
+    <section class="section" id="contact-information">
+      <div class="contact-section">
+        <h2>14. Contact Information</h2>
+        <p>If you have any questions, concerns, or requests regarding this Privacy Policy or our data practices, please contact us:</p>
+        <a href="mailto:privacy@[DOMAIN].com" class="contact-email">privacy@[DOMAIN].com</a>
+        <div class="contact-address">
+          <strong>FreshLead</strong><br>
+          Data Protection Officer<br>
+          [COMPANY ADDRESS - REPLACE WITH YOUR ADDRESS]<br>
+          United States
+        </div>
+        <p style="margin-top: 1.5rem; font-size: 0.9rem;">
+          For GDPR-related inquiries, you may also contact your local supervisory authority. A list of EU data protection authorities is available at <a href="https://edpb.europa.eu/about-edpb/about-edpb/members_en" target="_blank" rel="noopener noreferrer">edpb.europa.eu</a>.
+        </p>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <p>&copy; 2025 FreshLead. All rights reserved. | <a href="/privacy.html">Privacy Policy</a> | <a href="/terms.html">Terms of Service</a></p>
+  </footer>
+
+  <!-- Back to Top -->
+  <button class="back-to-top" onclick="window.scrollTo({top: 0, behavior: 'smooth'});" aria-label="Back to top">&#8593;</button>
+
+  <script>
+    // Show/hide back-to-top button
+    const backToTop = document.querySelector('.back-to-top');
+    window.addEventListener('scroll', () => {
+      if (window.scrollY > 500) {
+        backToTop.classList.add('visible');
+      } else {
+        backToTop.classList.remove('visible');
+      }
+    });
+  </script>
+
+</body>
+</html>

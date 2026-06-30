@@ -1,0 +1,287 @@
+# =============================================================================
+# FreshLead API — Production Docker Compose
+# =============================================================================
+# Orchestrates all services for production deployment on a VPS.
+#
+# Architecture:
+#   - nginx (port 80/443) — reverse proxy, SSL termination, dashboard static files
+#   - certbot — Let's Encrypt SSL certificate generation and renewal
+#   - api (port 8000) — FastAPI backend (internal network only)
+#   - worker — Celery background task processor
+#   - scheduler — Celery Beat periodic task scheduler
+#   - postgres (port 5432) — PostgreSQL database (internal network only)
+#   - redis (port 6379) — Redis cache/task broker (internal network only)
+#
+# ONLY nginx exposes ports to the internet. All other services are internal.
+# =============================================================================
+
+version: "3.9"
+
+# ---------------------------------------------------------------------------
+# Networks
+# ---------------------------------------------------------------------------
+networks:
+  freshlead-network:
+    driver: bridge
+    ipam:
+      config:
+        - subnet: 172.25.0.0/16
+
+# ---------------------------------------------------------------------------
+# Persistent Volumes
+# ---------------------------------------------------------------------------
+volumes:
+  postgres_data:
+    driver: local
+  redis_data:
+    driver: local
+  certbot_conf:
+    driver: local
+  certbot_www:
+    driver: local
+
+# ---------------------------------------------------------------------------
+# Services
+# ---------------------------------------------------------------------------
+services:
+
+  # -------------------------------------------------------------------------
+  # PostgreSQL — Primary Data Store (INTERNAL ONLY — no exposed ports)
+  # -------------------------------------------------------------------------
+  postgres:
+    image: postgres:15-alpine
+    container_name: freshlead-postgres
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: ${POSTGRES_DB:-freshlead_db}
+      POSTGRES_USER: ${POSTGRES_USER:-freshlead}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD}
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+    networks:
+      - freshlead-network
+    # NO PORTS EXPOSED — internal network only for security
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ${POSTGRES_USER:-freshlead} -d ${POSTGRES_DB:-freshlead_db}"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+      start_period: 15s
+    security_opt:
+      - no-new-privileges:true
+    deploy:
+      resources:
+        limits:
+          memory: 512M
+
+  # -------------------------------------------------------------------------
+  # Redis — Cache, Task Broker, Rate-Limit Store (INTERNAL ONLY)
+  # -------------------------------------------------------------------------
+  redis:
+    image: redis:7-alpine
+    container_name: freshlead-redis
+    restart: unless-stopped
+    command: >
+      redis-server
+      --appendonly yes
+      --maxmemory 256mb
+      --maxmemory-policy allkeys-lru
+      --requirepass ${REDIS_PASSWORD:-}
+    volumes:
+      - redis_data:/data
+    networks:
+      - freshlead-network
+    # NO PORTS EXPOSED — internal network only for security
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 10s
+      timeout: 3s
+      retries: 5
+      start_period: 5s
+    security_opt:
+      - no-new-privileges:true
+    deploy:
+      resources:
+        limits:
+          memory: 256M
+
+  # -------------------------------------------------------------------------
+  # API — FastAPI Backend Application Server (INTERNAL ONLY)
+  # -------------------------------------------------------------------------
+  api:
+    build:
+      context: .
+      dockerfile: Dockerfile
+      target: production
+    container_name: freshlead-api
+    restart: unless-stopped
+    depends_on:
+      postgres:
+        condition: service_healthy
+      redis:
+        condition: service_healthy
+    environment:
+      DATABASE_URL: ${DATABASE_URL}
+      REDIS_URL: ${REDIS_URL}
+      SECRET_KEY: ${SECRET_KEY}
+      STRIPE_SECRET_KEY: ${STRIPE_SECRET_KEY}
+      STRIPE_WEBHOOK_SECRET: ${STRIPE_WEBHOOK_SECRET}
+      STRIPE_PUBLISHABLE_KEY: ${STRIPE_PUBLISHABLE_KEY}
+      ENVIRONMENT: production
+      LOG_LEVEL: ${LOG_LEVEL:-INFO}
+      API_HOST: 0.0.0.0
+      API_PORT: 8000
+    networks:
+      - freshlead-network
+    # NO PORTS EXPOSED — accessed only via nginx reverse proxy
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:8000/health"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+      start_period: 20s
+    security_opt:
+      - no-new-privileges:true
+    deploy:
+      resources:
+        limits:
+          memory: 512M
+
+  # -------------------------------------------------------------------------
+  # Celery Worker — Background Task Processor
+  # -------------------------------------------------------------------------
+  worker:
+    build:
+      context: .
+      dockerfile: Dockerfile.worker
+    container_name: freshlead-worker
+    restart: unless-stopped
+    depends_on:
+      postgres:
+        condition: service_healthy
+      redis:
+        condition: service_healthy
+      api:
+        condition: service_healthy
+    environment:
+      DATABASE_URL: ${DATABASE_URL}
+      REDIS_URL: ${REDIS_URL}
+      SECRET_KEY: ${SECRET_KEY}
+      STRIPE_SECRET_KEY: ${STRIPE_SECRET_KEY}
+      ENVIRONMENT: production
+      LOG_LEVEL: ${LOG_LEVEL:-INFO}
+    networks:
+      - freshlead-network
+    # NO PORTS EXPOSED — internal only
+    healthcheck:
+      test: ["CMD-SHELL", "celery -A app.pipeline.tasks inspect ping --destination celery@$$HOSTNAME || exit 1"]
+      interval: 60s
+      timeout: 15s
+      retries: 3
+      start_period: 30s
+    security_opt:
+      - no-new-privileges:true
+    deploy:
+      resources:
+        limits:
+          memory: 512M
+
+  # -------------------------------------------------------------------------
+  # Celery Beat — Periodic Task Scheduler
+  # -------------------------------------------------------------------------
+  scheduler:
+    build:
+      context: .
+      dockerfile: Dockerfile.scheduler
+    container_name: freshlead-scheduler
+    restart: unless-stopped
+    depends_on:
+      postgres:
+        condition: service_healthy
+      redis:
+        condition: service_healthy
+      worker:
+        condition: service_started
+    environment:
+      DATABASE_URL: ${DATABASE_URL}
+      REDIS_URL: ${REDIS_URL}
+      SECRET_KEY: ${SECRET_KEY}
+      ENVIRONMENT: production
+      LOG_LEVEL: ${LOG_LEVEL:-INFO}
+    networks:
+      - freshlead-network
+    # NO PORTS EXPOSED — internal only
+    healthcheck:
+      test: ["CMD-SHELL", "test -f /app/celerybeat/celerybeat.pid && kill -0 \"$$(cat /app/celerybeat/celerybeat.pid)\" 2>/dev/null || exit 1"]
+      interval: 60s
+      timeout: 10s
+      retries: 3
+      start_period: 20s
+    security_opt:
+      - no-new-privileges:true
+    deploy:
+      resources:
+        limits:
+          memory: 256M
+
+  # -------------------------------------------------------------------------
+  # Nginx — Reverse Proxy + Dashboard + SSL Termination (ONLY exposed service)
+  # -------------------------------------------------------------------------
+  # This is the ONLY service that exposes ports to the internet.
+  # The dashboard React app is built INTO this image (see nginx/Dockerfile).
+  # Handles: static file serving, API proxying, SSL termination,
+  #          rate limiting, compression, security headers.
+  # -------------------------------------------------------------------------
+  nginx:
+    build:
+      context: .
+      dockerfile: nginx/Dockerfile
+      args:
+        VITE_API_BASE_URL: ${VITE_API_BASE_URL}
+    container_name: freshlead-nginx
+    restart: unless-stopped
+    depends_on:
+      api:
+        condition: service_healthy
+    ports:
+      - "80:80"
+      - "443:443"
+    volumes:
+      # Let's Encrypt certificates (managed by certbot)
+      - certbot_conf:/etc/letsencrypt:ro
+      # Certbot webroot for ACME challenges
+      - certbot_www:/var/www/certbot:ro
+    environment:
+      DOMAIN_NAME: ${DOMAIN_NAME}
+    networks:
+      - freshlead-network
+    healthcheck:
+      test: ["CMD", "wget", "--quiet", "--tries=1", "--spider", "http://localhost/health"]
+      interval: 30s
+      timeout: 5s
+      retries: 3
+      start_period: 15s
+    security_opt:
+      - no-new-privileges:true
+    deploy:
+      resources:
+        limits:
+          memory: 128M
+
+  # -------------------------------------------------------------------------
+  # Certbot — Let's Encrypt SSL Certificate Management
+  # -------------------------------------------------------------------------
+  # This container runs a loop that attempts renewal every 12 hours.
+  # Initial certificate acquisition is handled by init-letsencrypt.sh
+  # -------------------------------------------------------------------------
+  certbot:
+    image: certbot/certbot:latest
+    container_name: freshlead-certbot
+    entrypoint: "/bin/sh -c 'trap exit TERM; while :; do certbot renew --quiet; sleep 12h; done'"
+    volumes:
+      - certbot_conf:/etc/letsencrypt
+      - certbot_www:/var/www/certbot
+    networks:
+      - freshlead-network
+    # NO PORTS EXPOSED — only communicates with Let's Encrypt and nginx webroot
+    restart: unless-stopped
